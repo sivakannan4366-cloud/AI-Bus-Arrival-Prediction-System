@@ -8,11 +8,6 @@
 
 <title>AI Bus • Mini RedBus Booking</title>
 
-<link
-rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-/>
-
 <style>
 
 *{
@@ -511,7 +506,7 @@ body{
 /* ======================================================
    ENHANCED LIVE MAP
 ====================================================== */
-.map-title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.map-live-pill{display:inline-flex;align-items:center;gap:7px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;padding:8px 12px;border-radius:999px;font-size:10px;font-weight:900;white-space:nowrap}.map-live-pill span{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,.12);animation:mapPulse 1.5s infinite}.map-tools{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}.map-search-wrap{flex:1;min-width:240px;display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #dbe3ef;border-radius:13px;padding:0 12px;box-shadow:inset 0 1px 2px rgba(15,23,42,.03)}.map-search-wrap input{border:0;outline:0;background:transparent;width:100%;padding:12px 4px;font-size:13px;color:#0f172a}.map-reset-btn{border:0;background:#0f172a;color:white;padding:12px 15px;border-radius:13px;font-weight:800;cursor:pointer;transition:.2s}.map-reset-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,23,42,.18)}.map-counts{display:flex;gap:7px}.map-count{padding:10px 12px;border-radius:12px;font-size:11px;font-weight:800}.running-count{background:#ecfdf5;color:#15803d}.stopped-count{background:#fef2f2;color:#b91c1c}.map-count b{margin-left:3px}.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:stretch}.map-card{min-width:0;background:white;border:1px solid rgba(148,163,184,.2);border-radius:22px;overflow:hidden;box-shadow:0 15px 35px rgba(15,23,42,.08)}#map{height:600px;border-radius:0;box-shadow:none}.map-legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:11px 14px;border-top:1px solid #e2e8f0;background:#fff;color:#64748b;font-size:10px;font-weight:700}.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px}.running-dot{background:#22c55e}.stopped-dot{background:#ef4444}.map-detail-card{background:linear-gradient(180deg,#ffffff,#f8fbff);border:1px solid rgba(148,163,184,.2);border-radius:22px;padding:18px;box-shadow:0 15px 35px rgba(15,23,42,.08);min-height:300px}.detail-empty{text-align:center;padding:55px 15px;color:#64748b}.detail-empty-icon{font-size:42px;margin-bottom:10px}.detail-empty h3{color:#0f172a;margin:0 0 7px}.detail-empty p{font-size:12px;line-height:1.6}.bus-detail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.bus-detail-id{display:flex;align-items:center;gap:10px}.detail-bus-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:#eff6ff}.detail-bus-id{font-size:17px;font-weight:950;color:#0f172a}.detail-route{font-size:11px;color:#64748b;margin-top:2px}.detail-status{padding:6px 9px;border-radius:999px;font-size:10px;font-weight:900}.detail-running{background:#dcfce7;color:#15803d}.detail-stopped{background:#fee2e2;color:#b91c1c}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.detail-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;padding:11px}.detail-item small{display:block;color:#94a3b8;font-size:9px;font-weight:800;text-transform:uppercase;margin-bottom:4px}.detail-item b{font-size:12px;color:#0f172a}.detail-eta{margin-top:10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:14px}.detail-eta small{display:block;color:#2563eb;font-weight:900;font-size:9px;text-transform:uppercase}.detail-eta b{display:block;color:#1d4ed8;font-size:24px;margin-top:2px}.map-bus-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.bus-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.bus-panel-head h2{margin-bottom:4px}.bus-panel-head p{color:#64748b;font-size:11px}.map-list-count{background:#eff6ff;color:#2563eb;padding:7px 10px;border-radius:999px;font-size:10px;font-weight:900}.map-bus-item{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:10px;padding:12px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc;cursor:pointer;transition:.22s}.map-bus-item:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08);background:#fff}.map-bus-number{background:#2563eb;color:white;border-radius:10px;padding:7px 5px;text-align:center;font-size:10px;font-weight:950}.map-bus-name{font-size:11px;font-weight:900;color:#0f172a}.map-bus-location{font-size:10px;color:#64748b;margin-top:3px}.map-bus-right{text-align:right}.map-bus-status{display:inline-block;padding:5px 7px;border-radius:999px;font-size:9px;font-weight:900}.map-bus-eta{display:block;margin-top:5px;color:#2563eb;font-size:10px;font-weight:900}.map-marker-wrap{background:transparent;border:0}.custom-bus-marker{position:relative;width:42px;height:42px;border-radius:50% 50% 50% 5px;transform:rotate(-45deg);display:grid;place-items:center;border:3px solid white;box-shadow:0 6px 15px rgba(15,23,42,.28)}.custom-bus-marker .marker-bus{transform:rotate(45deg);font-size:18px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}.marker-running{background:#16a34a}.marker-stopped{background:#dc2626}.marker-bus-no{position:absolute;transform:rotate(45deg);bottom:-12px;background:#0f172a;color:#fff;border-radius:7px;padding:2px 4px;font-size:7px;font-weight:900;white-space:nowrap;border:1px solid white}.route-line-running{stroke-dasharray:10 8;animation:routeDash 1.2s linear infinite}.route-line-stopped{stroke-dasharray:5 7;opacity:.5}.leaflet-popup-content-wrapper{border-radius:15px}.leaflet-popup-content{margin:12px;font-size:12px}.map-popup-title{font-weight:950;color:#0f172a;font-size:13px}.map-popup-status{margin-top:6px;font-weight:900}.map-popup-eta{margin-top:5px;color:#2563eb;font-weight:900}@keyframes mapPulse{50%{opacity:.45;transform:scale(.8)}}@keyframes routeDash{to{stroke-dashoffset:-18}}
+.map-title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.map-live-pill{display:inline-flex;align-items:center;gap:7px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;padding:8px 12px;border-radius:999px;font-size:10px;font-weight:900;white-space:nowrap}.map-live-pill span{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,.12);animation:mapPulse 1.5s infinite}.map-tools{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}.map-search-wrap{flex:1;min-width:240px;display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #dbe3ef;border-radius:13px;padding:0 12px;box-shadow:inset 0 1px 2px rgba(15,23,42,.03)}.map-search-wrap input{border:0;outline:0;background:transparent;width:100%;padding:12px 4px;font-size:13px;color:#0f172a}.map-reset-btn{border:0;background:#0f172a;color:white;padding:12px 15px;border-radius:13px;font-weight:800;cursor:pointer;transition:.2s}.map-reset-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,23,42,.18)}.map-counts{display:flex;gap:7px}.map-count{padding:10px 12px;border-radius:12px;font-size:11px;font-weight:800}.running-count{background:#ecfdf5;color:#15803d}.stopped-count{background:#fef2f2;color:#b91c1c}.map-count b{margin-left:3px}.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:stretch}.map-card{min-width:0;background:white;border:1px solid rgba(148,163,184,.2);border-radius:22px;overflow:hidden;box-shadow:0 15px 35px rgba(15,23,42,.08)}#map{height:600px;border-radius:0;box-shadow:none}.map-legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:11px 14px;border-top:1px solid #e2e8f0;background:#fff;color:#64748b;font-size:10px;font-weight:700}.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px}.running-dot{background:#22c55e}.stopped-dot{background:#ef4444}.map-detail-card{background:linear-gradient(180deg,#ffffff,#f8fbff);border:1px solid rgba(148,163,184,.2);border-radius:22px;padding:18px;box-shadow:0 15px 35px rgba(15,23,42,.08);min-height:300px}.detail-empty{text-align:center;padding:55px 15px;color:#64748b}.detail-empty-icon{font-size:42px;margin-bottom:10px}.detail-empty h3{color:#0f172a;margin:0 0 7px}.detail-empty p{font-size:12px;line-height:1.6}.bus-detail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.bus-detail-id{display:flex;align-items:center;gap:10px}.detail-bus-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:#eff6ff}.detail-bus-id{font-size:17px;font-weight:950;color:#0f172a}.detail-route{font-size:11px;color:#64748b;margin-top:2px}.detail-status{padding:6px 9px;border-radius:999px;font-size:10px;font-weight:900}.detail-running{background:#dcfce7;color:#15803d}.detail-stopped{background:#fee2e2;color:#b91c1c}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.detail-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;padding:11px}.detail-item small{display:block;color:#94a3b8;font-size:9px;font-weight:800;text-transform:uppercase;margin-bottom:4px}.detail-item b{font-size:12px;color:#0f172a}.detail-eta{margin-top:10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:14px}.detail-eta small{display:block;color:#2563eb;font-weight:900;font-size:9px;text-transform:uppercase}.detail-eta b{display:block;color:#1d4ed8;font-size:24px;margin-top:2px}.map-bus-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.bus-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.bus-panel-head h2{margin-bottom:4px}.bus-panel-head p{color:#64748b;font-size:11px}.map-list-count{background:#eff6ff;color:#2563eb;padding:7px 10px;border-radius:999px;font-size:10px;font-weight:900}.map-bus-item{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:10px;padding:12px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc;cursor:pointer;transition:.22s}.map-bus-item:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08);background:#fff}.map-bus-number{background:#2563eb;color:white;border-radius:10px;padding:7px 5px;text-align:center;font-size:10px;font-weight:950}.map-bus-name{font-size:11px;font-weight:900;color:#0f172a}.map-bus-location{font-size:10px;color:#64748b;margin-top:3px}.map-bus-right{text-align:right}.map-bus-status{display:inline-block;padding:5px 7px;border-radius:999px;font-size:9px;font-weight:900}.map-bus-eta{display:block;margin-top:5px;color:#2563eb;font-size:10px;font-weight:900}.route-line-running{stroke-dasharray:10 8;animation:routeDash 1.2s linear infinite}.route-line-stopped{stroke-dasharray:5 7;opacity:.5}.map-popup-title{font-weight:950;color:#0f172a;font-size:13px}.map-popup-status{margin-top:6px;font-weight:900}.map-popup-eta{margin-top:5px;color:#2563eb;font-weight:900}@keyframes mapPulse{50%{opacity:.45;transform:scale(.8)}}@keyframes routeDash{to{stroke-dashoffset:-18}}
 
 @media(max-width:900px){.map-layout{grid-template-columns:1fr}.map-detail-card{min-height:260px}.map-bus-list{grid-template-columns:1fr}}
 @media(max-width:700px){.map-title-row{flex-direction:column}.map-tools{align-items:stretch}.map-search-wrap{min-width:0}.map-reset-btn{width:100%}.map-counts{width:100%}.map-count{flex:1;text-align:center}#map{height:430px}.map-legend{font-size:9px;gap:9px}.map-detail-card{padding:14px}.map-bus-list{grid-template-columns:1fr}.map-bus-item{grid-template-columns:52px 1fr auto}.map-panel{} }
@@ -789,6 +784,49 @@ body{background:var(--rb-bg)!important;color:#263238}
 @media(max-width:850px){.booking-form{grid-template-columns:1fr 1fr!important}.booking-search-btn{grid-column:1/-1;width:100%}.booking-bus-card{grid-template-columns:1fr 1fr!important}.booking-bus-card .book-now{width:100%}.booking-fare{align-self:center}}
 @media(max-width:560px){.main{padding:14px 10px!important}.booking-hero{padding:25px 20px!important;border-radius:16px!important}.booking-hero:after{font-size:90px;right:0}.booking-form{grid-template-columns:1fr!important}.booking-bus-card{grid-template-columns:1fr!important;gap:10px!important}.booking-bus-card .book-now{width:100%}.booking-head{align-items:flex-start!important;flex-wrap:wrap}.seat-layout{grid-template-columns:1fr!important}.booking-confirm-grid{grid-template-columns:1fr 1fr!important}}
 </style>
+<style>
+.map-route-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:9px;width:100%;padding:12px;background:#f8fafc;border:1px solid #dbe3ef;border-radius:14px}
+.map-route-controls select{min-width:0;padding:11px 12px;border:1px solid #dbe3ef;border-radius:10px;background:#fff;color:#0f172a;font-size:12px}
+.map-route-status{width:100%;min-height:20px;color:#475569;font-size:11px}.map-route-status.error{color:#b91c1c}.map-route-status.success{color:#047857}
+.map-demo-label{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid #fcd34d;border-radius:999px;background:#fffbeb;color:#92400e;font-size:8px;font-weight:950;letter-spacing:.3px}
+.map-bus-name-wrap{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.map-bus-item.selected{border-color:#2563eb;background:#eff6ff}
+.map-route-fail{padding:22px;background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;color:#9a3412;font-size:12px;line-height:1.6}
+.map-bus-item{width:100%;text-align:left;color:inherit;font:inherit}
+@media(max-width:700px){.map-route-controls{grid-template-columns:1fr}.map-route-controls button{width:100%}}
+</style>
+<style>
+/* Booking availability colors and analytics chart sizing. */
+.seat.available{background:#dcfce7!important;border-color:#86efac!important;color:#166534!important}
+.seat.booked{background:#fee2e2!important;border-color:#fca5a5!important;color:#b91c1c!important;text-decoration:line-through!important}
+.seat.selected,.seat.selected:hover{background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
+.available-dot{background:#22c55e!important;border-color:#16a34a!important}
+.booked-dot{background:#ef4444!important;border-color:#dc2626!important}
+.seat-aisle{min-height:1px}
+.booking-operator{display:flex;align-items:center;gap:8px;color:#64748b;font-size:11px;margin-top:7px}
+.booking-rating{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:7px;background:#ecfdf5;color:#047857;font-weight:900}
+.booking-highlights{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.booking-highlight{padding:4px 7px;border-radius:999px;background:#f1f5f9;color:#475569;font-size:9px;font-weight:800}
+.booking-route-details{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.3fr;gap:16px;padding-top:14px;border-top:1px solid #eef0f3}
+.booking-route-meta{display:flex;gap:8px;flex-wrap:wrap;color:#334155;font-size:10px;font-weight:800}
+.booking-route-meta span{padding:6px 8px;border:1px solid #e5e7eb;border-radius:8px;background:#fafafa}
+.stop-timeline{position:relative;display:grid;gap:9px;margin:9px 0 0 4px;padding-left:18px;border-left:2px solid #e5e7eb}
+.stop-point{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;color:#334155;font-size:10px}
+.stop-point:before{content:"";position:absolute;left:-24px;top:3px;width:9px;height:9px;border:2px solid #d84e55;border-radius:50%;background:#fff}
+.stop-point small{color:#64748b;white-space:nowrap}
+.deck-tabs{display:flex;gap:8px;margin:14px auto 8px;max-width:440px}
+.deck-tab{border:1px solid #d8dce2;border-radius:9px;padding:8px 12px;background:#fff;color:#475569;font-size:11px;font-weight:850;cursor:pointer}
+.deck-tab.active{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.deck-caption{margin:7px auto;color:#64748b;font-size:10px;text-align:center}
+.seat.sold{background:#e2e8f0!important;border-color:#cbd5e1!important;color:#64748b!important;cursor:not-allowed;text-decoration:line-through}
+@media(max-width:650px){.booking-route-details{grid-template-columns:1fr}}
+.report-chart-box{position:relative;height:260px;margin-top:14px}
+@media(max-width:700px){.report-chart-box{height:230px}}
+</style>
+<link rel="stylesheet" href="/static/css/festival-theme.css">
+<link rel="stylesheet" href="/static/css/appearance.css">
+<link rel="stylesheet" href="/static/css/sleeper-layout.css">
+<link rel="stylesheet" href="/static/css/premium-dashboard.css">
+<link rel="stylesheet" href="/static/css/booking-experience.css">
 </head>
 
 <body>
@@ -869,6 +907,17 @@ body{background:var(--rb-bg)!important;color:#263238}
                 📝 Register
             </button>
 
+            <div id="registerPanel" class="register-panel" hidden>
+                <h3>Create a passenger account</h3>
+                <input id="registerFullName" type="text" maxlength="120" placeholder="Full name" autocomplete="name">
+                <input id="registerUsername" type="text" minlength="3" maxlength="32" placeholder="Username (3–32 characters)" autocomplete="username">
+                <input id="registerEmail" type="email" maxlength="254" placeholder="Email address" autocomplete="email">
+                <input id="registerPhone" type="tel" maxlength="20" placeholder="Phone (optional)" autocomplete="tel">
+                <input id="registerPassword" type="password" minlength="8" maxlength="128" placeholder="Password (at least 8 characters)" autocomplete="new-password">
+                <button type="button" class="login-btn" onclick="submitRegistration()">Create account</button>
+                <button type="button" class="register-btn" onclick="registerUser()">Cancel</button>
+            </div>
+
             <button
                 type="button"
                 class="exit-btn"
@@ -907,6 +956,7 @@ body{background:var(--rb-bg)!important;color:#263238}
             <button class="nav-link" onclick="showSection('chatbotSection',this)">🤖 AI Assistant</button>
             <button class="nav-link" onclick="showSection('reportsSection',this)">📊 Reports</button>
             <button class="nav-link admin-nav" id="adminNav" style="display:none" onclick="showSection('adminSection',this); loadAdminDashboard()">🛡️ Admin</button>
+            <button class="nav-link theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Switch color theme">🌙 Dark mode</button>
             <button class="nav-link logout" onclick="logout()">🚪 Logout</button>
         </div>
     </nav>
@@ -917,28 +967,76 @@ body{background:var(--rb-bg)!important;color:#263238}
                 <h1>AI Bus Arrival Prediction Dashboard</h1>
                 <p>Real-time bus monitoring, AI ETA prediction and intelligent travel assistance.</p>
             </div>
-            <div class="status-pill">● SYSTEM ONLINE</div>
+            <div class="topbar-status-actions"><button class="notification-bell" type="button" onclick="openNotificationCenter()">🔔 Alerts <span id="notificationBadge" class="notification-count">0</span></button><div class="status-pill">● SYSTEM ONLINE</div></div>
         </div>
 
         <!-- ================= DASHBOARD ================= -->
         <div id="dashboardSection" class="section active-section">
+            <div class="dashboard-loading" id="dashboardLoading" aria-live="polite"><div class="loading-orbit"><span>🚌</span></div><b>AI BUS · CONNECTING</b><small>Syncing fleet intelligence</small></div>
+            <section class="festival-banner" id="festivalThemeBanner" data-festival-icon="✨" aria-live="polite" aria-atomic="true">
+                <div class="festival-banner-copy">
+                    <div class="festival-eyebrow" id="festivalEyebrow">FESTIVAL SPECIAL · AUTO CALENDAR</div>
+                    <h2 id="festivalTitle">Festival journeys, made brighter</h2>
+                    <p id="festivalGreeting">Seasonal greetings and a little extra colour for every trip.</p>
+                    <div class="festival-banner-meta" id="festivalMeta">Automatic theme mode is on.</div>
+                </div>
+                <div class="festival-art" id="festivalArt" aria-hidden="true"><span>🌾</span><b>🪴</b><span>🌾</span></div>
+                <div class="festival-preview-control">
+                    <label for="festivalThemePreview">Preview a festival theme</label>
+                    <select id="festivalThemePreview" aria-label="Preview a festival theme">
+                        <option value="auto">Automatic · today’s calendar</option>
+                        <option value="pongal">Pongal</option>
+                        <option value="diwali">Diwali</option>
+                        <option value="christmas">Christmas</option>
+                        <option value="new-year">New Year</option>
+                        <option value="tamil-new-year">Tamil New Year</option>
+                        <option value="independence">Independence Day</option>
+                        <option value="republic">Republic Day</option>
+                        <option value="holi">Holi</option>
+                        <option value="eid">Eid</option>
+                        <option value="onam">Onam</option>
+                        <option value="ganesh">Ganesh Chaturthi</option>
+                        <option value="janmashtami">Krishna Janmashtami</option>
+                        <option value="navratri">Navratri · Dussehra</option>
+                        <option value="ram-navami">Ram Navami</option>
+                        <option value="guru-nanak">Guru Nanak Jayanti</option>
+                    </select>
+                    <span class="festival-preview-hint" id="festivalPreviewHint">Preview changes only this browser view.</span>
+                </div>
+            </section>
             <div class="premium-hero">
                 <div class="hero-content">
-                    <div>
-                        <div class="hero-kicker">AI BUS CONTROL CENTER</div>
+                    <div class="hero-copy">
+                        <div class="hero-kicker">AI BUS CONTROL CENTER · TAMIL NADU</div>
                         <h2>Smart Mobility Dashboard</h2>
-                        <p>Monitor fleet activity, AI arrival predictions and intelligent travel assistance from one professional control center.</p>
+                        <p>Live fleet movement, intelligent arrival predictions and connected journeys — all in one command center.</p>
+                        <button class="hero-map-button" type="button" onclick="showSection('mapSection',document.querySelectorAll('.nav-link')[1])">Explore Live Map <span>↗</span></button>
+                    </div>
+                    <div class="hero-visual" aria-hidden="true">
+                        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+                        <span class="hero-pin pin-one">⌖</span><span class="hero-pin pin-two">⌖</span>
+                        <svg class="hero-bus-art" viewBox="0 0 520 300" role="img" aria-label="Illustrated blue AI passenger bus">
+                            <defs><linearGradient id="busBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#46d8ff"/><stop offset=".48" stop-color="#2478ff"/><stop offset="1" stop-color="#5239d6"/></linearGradient><linearGradient id="busGlass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d8fbff"/><stop offset="1" stop-color="#78c9ff"/></linearGradient><filter id="busShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".32"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                            <ellipse cx="273" cy="252" rx="192" ry="21" fill="#031229" opacity=".58"/>
+                            <g class="bus-vehicle" filter="url(#busShadow)"><path d="M83 92Q86 51 129 43L394 27Q432 27 447 65L476 147V211Q476 231 453 235H105Q74 233 74 207V111Q74 98 83 92Z" fill="url(#busBody)" stroke="#a9f4ff" stroke-width="3"/><path d="M105 78Q112 54 137 52L384 39Q410 40 422 70L436 120H96Z" fill="url(#busGlass)"/><path d="M108 85L171 81V119H100ZM181 80L246 77V119H180ZM257 76L322 73V119H256ZM333 72L390 69Q405 71 414 97L420 119H332Z" fill="#c7f7ff" opacity=".88"/><path d="M85 139H450V167H85Z" fill="#47e5f0" opacity=".9"/><path d="M99 181H452V199Q452 212 437 212H110Q99 212 99 200Z" fill="#122752" opacity=".5"/><circle cx="155" cy="222" r="31" fill="#08152d" stroke="#86dfff" stroke-width="7"/><circle cx="155" cy="222" r="11" fill="#7086c1"/><circle cx="399" cy="222" r="31" fill="#08152d" stroke="#86dfff" stroke-width="7"/><circle cx="399" cy="222" r="11" fill="#7086c1"/><rect x="443" y="145" width="13" height="20" rx="6" fill="#a5f3fc"/><rect x="77" y="147" width="11" height="19" rx="5" fill="#ffd166"/><text x="267" y="159" text-anchor="middle" fill="#062447" font-size="13" font-weight="900" letter-spacing="2">AI • SMART BUS</text></g>
+                        </svg>
+                        <div class="hero-road"><span></span><span></span><span></span><span></span><span></span><span></span></div>
                     </div>
                     <div class="hero-live"><i></i> SYSTEM ONLINE</div>
                 </div>
             </div>
 
             <div class="kpi-grid">
-                <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">TOTAL FLEET</span><span class="kpi-icon">🚌</span></div><div class="kpi-value" id="totalBusCount">90</div><div class="kpi-meta">Tracked buses across Tamil Nadu</div></div>
-                <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">ACTIVE BUSES</span><span class="kpi-icon">🟢</span></div><div class="kpi-value" id="runningCount">22</div><div class="kpi-meta"><span class="kpi-badge">LIVE</span> Currently running</div></div>
-                <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">AI PREDICTIONS</span><span class="kpi-icon">🤖</span></div><div class="kpi-value" id="predictionCardCount">285</div><div class="kpi-meta">Arrival estimates generated</div></div>
-                <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">ACTIVE USERS</span><span class="kpi-icon">👥</span></div><div class="kpi-value" id="activeUsersCount">18</div><div class="kpi-meta">Registered system users</div></div>
+                <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">TOTAL FLEET</span><span class="kpi-icon">🚌</span></div><div class="kpi-value" id="totalBusCount">—</div><div class="kpi-meta">MySQL fleet records / model bus registry</div></div>
+                <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">ACTIVE BUSES</span><span class="kpi-icon">🟢</span></div><div class="kpi-value" id="runningCount">—</div><div class="kpi-meta"><span class="kpi-badge">LIVE</span> Driver check-in within 10 min</div></div>
+                <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">AI PREDICTIONS</span><span class="kpi-icon">🤖</span></div><div class="kpi-value" id="predictionCardCount">—</div><div class="kpi-meta">Prediction events saved in MySQL</div></div>
+                <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">REGISTERED USERS</span><span class="kpi-icon">👥</span></div><div class="kpi-value" id="activeUsersCount">—</div><div class="kpi-meta">User accounts in MySQL</div></div>
             </div>
+
+            <section class="mobility-banner">
+                <div class="mobility-copy"><div class="hero-kicker">CONNECTED ROUTES · TAMIL NADU</div><h2>One network. Every journey.</h2><p>Explore simulated buses moving along the existing statewide corridor map.</p><button type="button" onclick="showSection('mapSection',document.querySelectorAll('.nav-link')[1])">View Full Map <span>↗</span></button></div>
+                <div class="mobility-city" aria-hidden="true"><svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="cityGlow" x1="0" x2="1"><stop stop-color="#37d8ff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path class="city-route" d="M28 146C114 145 116 74 208 76s90 86 171 68 100-91 192-90"/><g class="city-pin" transform="translate(80 78)"><circle r="9"/><path d="M0 10v20"/></g><g class="city-pin pin-alt" transform="translate(275 111)"><circle r="9"/><path d="M0 10v20"/></g><g class="city-pin" transform="translate(500 54)"><circle r="9"/><path d="M0 10v20"/></g><path fill="#22385e" d="M0 160h600v30H0z"/><path fill="#263d67" d="M29 112h48v48H29zm57-42h58v90H86zm70 26h39v64h-39zm56-59h65v123h-65zm82 49h43v74h-43zm56-25h58v99h-58zm72 31h44v68h-44zm61-74h57v142h-57zm70 39h42v103h-42z"/><path fill="#49d9ff" opacity=".6" d="M38 122h8v8h-8zm15 0h8v8h-8zm43-42h8v8h-8zm17 0h8v8h-8zm79-28h8v8h-8zm17 0h8v8h-8zm142 18h8v8h-8zm18 0h8v8h-8zm151-43h8v8h-8zm17 0h8v8h-8z"/><g class="mini-bus" transform="translate(320 132)"><rect width="54" height="25" rx="8" fill="url(#cityGlow)"/><rect x="6" y="5" width="12" height="8" rx="2" fill="#cffafe"/><rect x="22" y="5" width="12" height="8" rx="2" fill="#cffafe"/><rect x="38" y="5" width="10" height="8" rx="2" fill="#cffafe"/><circle cx="13" cy="25" r="5" fill="#07152b"/><circle cx="43" cy="25" r="5" fill="#07152b"/></g></svg><span class="mobility-city-label">CHENNAI <i></i> TRICHY <i></i> MADURAI</span></div>
+            </section>
 
             <div class="section-grid">
                 <div class="premium-panel">
@@ -971,6 +1069,7 @@ body{background:var(--rb-bg)!important;color:#263238}
                         <button class="action-btn" onclick="showSection('chatbotSection',document.querySelectorAll('.nav-link')[4])">🤖 Ask AI Assistant</button>
                         <button class="action-btn" onclick="showSection('reportsSection',document.querySelectorAll('.nav-link')[5])">📈 View Reports</button>
                     </div>
+                    <div class="dashboard-ai-card"><div class="dashboard-robot" aria-hidden="true"><span class="robot-aura"></span><div class="robot-head"><i></i><i></i><b></b></div><div class="robot-body">AI</div></div><div><strong>AI travel assistant</strong><small><i></i> Online and ready</small></div><div class="dashboard-ai-questions"><button onclick="askDashboardAssistant('When will Chennai Express arrive?')">Ask about arrival</button><button onclick="askDashboardAssistant('Show me buses to Madurai')">Find a route</button></div></div>
                 </div>
             </div>
 
@@ -978,6 +1077,11 @@ body{background:var(--rb-bg)!important;color:#263238}
                 <div class="premium-panel-head"><div><h3>⏱️ Quick AI Prediction</h3><p>Get an arrival estimate without leaving the dashboard.</p></div><span class="panel-tag">ML POWERED</span></div>
                 <div class="predict-input-row"><input type="text" id="bus" placeholder="Enter Bus Name (e.g. Chennai Express)"><button class="predict-btn" onclick="predictBus()">🤖 Predict ETA</button></div>
                 <div id="result" style="margin-top:14px;color:#2563eb;line-height:1.8"></div>
+            </div>
+
+            <div class="panel" style="margin-top:20px" id="delayNotificationsPanel">
+                <div class="panel-head"><div><h2>🔔 Travel Notifications</h2><p>Booking, departure, arrival and AI delay updates</p></div><div><button class="quick-btn" onclick="loadDashboardNotifications()">Refresh</button> <button class="quick-btn" onclick="markNotificationsRead()">Mark all read</button></div></div>
+                <div id="dashboardNotifications" role="status" aria-live="polite">Sign in to see your travel notifications.</div>
             </div>
 
             <div class="bus-images-section"><h2>🚌 Our Travel Buses</h2><div class="bus-image-grid" id="busImageGrid"></div></div>
@@ -989,20 +1093,26 @@ body{background:var(--rb-bg)!important;color:#263238}
                 <div class="map-title-row">
                     <div>
                         <h2>🗺️ Tamil Nadu Live Bus Map</h2>
-                        <p>Track all 90 buses with live status, ETA, route lines and simulated location refresh.</p>
+                        <p>Follow demo buses along road routes for any supported city pair. GPS positions are simulated.</p>
                     </div>
-                    <div class="map-live-pill"><span></span> LIVE SIMULATION</div>
+                    <div class="map-live-pill"><span></span> DEMO / SIMULATED</div>
                 </div>
 
                 <div class="map-tools">
+                    <div class="map-route-controls" aria-label="Choose a route to track">
+                        <select id="mapRouteFrom" aria-label="Route origin"><option value="">From city</option></select>
+                        <select id="mapRouteTo" aria-label="Route destination"><option value="">To city</option></select>
+                        <button class="map-reset-btn" id="showMapRoute" type="button">Show route buses</button>
+                    </div>
+                    <p class="map-route-status" id="mapRouteStatus" role="status" aria-live="polite">Choose two cities to load a road route and five simulated demo buses.</p>
                     <div class="map-search-wrap">
                         <span>🔍</span>
-                        <input id="mapBusSearch" type="text" placeholder="Search Bus Name, Chennai, Coimbatore..." oninput="filterMapBuses(this.value)">
+                        <input id="mapBusSearch" type="text" placeholder="Search bus or route within these results..." aria-label="Search displayed route buses">
                     </div>
-                    <button class="map-reset-btn" onclick="resetMapView()">🎯 Reset Map</button>
+                    <button class="map-reset-btn" onclick="resetMapView()">🎯 Reset Route</button>
                     <div class="map-counts">
-                        <span class="map-count running-count">🟢 Running <b id="mapRunningCount">0</b></span>
-                        <span class="map-count stopped-count">🔴 Stopped <b id="mapStoppedCount">0</b></span>
+                        <span class="map-count running-count">🚌 Simulated <b id="mapRunningCount">0</b></span>
+                        <span class="map-count stopped-count">✓ Route <b id="mapStoppedCount">—</b></span>
                     </div>
                 </div>
             </div>
@@ -1011,18 +1121,17 @@ body{background:var(--rb-bg)!important;color:#263238}
                 <div class="map-card">
                     <div id="map"></div>
                     <div class="map-legend">
-                        <span><i class="legend-dot running-dot"></i> Running</span>
-                        <span><i class="legend-dot stopped-dot"></i> Stopped</span>
-                        <span>🛣️ Route</span>
-                        <span>🔄 Auto refresh: <b id="mapRefreshText">10s</b></span>
+                        <span><i class="legend-dot running-dot"></i> Simulated bus</span>
+                        <span><i class="legend-dot" style="background:#8b5cf6"></i> Stop</span>
+                        <span>🛣️ OSRM road route · OpenStreetMap-based map</span>
                     </div>
                 </div>
 
                 <div class="map-detail-card" id="mapDetailCard">
                     <div class="detail-empty">
                         <div class="detail-empty-icon">🚌</div>
-                        <h3>Select a bus</h3>
-                        <p>Click any bus marker on the map to see its current details and ETA.</p>
+                        <h3>Select a route</h3>
+                        <p>Choose a source and destination above. The map will draw the road route and animate at least five clearly labelled demo buses along it.</p>
                     </div>
                 </div>
             </div>
@@ -1043,25 +1152,20 @@ body{background:var(--rb-bg)!important;color:#263238}
             <div class="booking-hero">
                 <div class="booking-kicker">SMART TRAVEL BOOKING</div>
                 <h2>🎟️ Book Your Bus Journey</h2>
-                <p>Find your next journey, compare 90 demo bus services, choose your seat and get a digital ticket. Search and booking data are simulated for this college project.</p>
+                <p>Compare 90 bus services, choose your boarding point and berth, and receive a verified digital ticket saved with your booking.</p>
             </div>
 
             <div class="booking-card">
                 <div class="booking-head">
                     <div><h3>🔎 Search Buses</h3><p>Choose your journey details to see available buses.</p></div>
-                    <span class="booking-badge">DEMO BOOKING</span>
+                    <span class="booking-badge">MYSQL BOOKING</span>
                 </div>
-                <div class="booking-form">
+                <div class="booking-form booking-search-form">
                     <div class="booking-field"><label>FROM</label><select id="bookingFrom"></select></div>
+                    <button class="booking-swap-btn" type="button" onclick="swapBookingLocations()" aria-label="Swap origin and destination">⇄</button>
                     <div class="booking-field"><label>TO</label><select id="bookingTo"></select></div>
-                    <div class="booking-field"><label>TRAVEL DATE</label><input type="date" id="bookingDate"></div>
-                    <button class="booking-search-btn" onclick="searchBookingBuses()">🔎 Search Bus</button>
-                </div>
-                <div class="booking-form" style="margin-top:12px;grid-template-columns:repeat(4,1fr)!important">
-                    <div class="booking-field"><label>BUS TYPE</label><select id="filterBusType"><option value="">Any type</option><option>Volvo</option><option>Scania</option><option>AC</option></select></div>
-                    <div class="booking-field"><label>COMFORT</label><select id="filterAc"><option value="">AC / Non-AC</option><option value="ac">AC</option><option value="nonac">Non-AC</option></select></div>
-                    <div class="booking-field"><label>SEAT STYLE</label><select id="filterLayout"><option value="">Sleeper / Seater</option><option>Sleeper</option><option>Seater</option></select></div>
-                    <div class="booking-field"><label>BOARDING / DROP</label><input id="filterStop" placeholder="Search a stop"></div>
+                    <div class="booking-field booking-date-field"><label>JOURNEY DATE</label><input type="date" id="bookingDate"><div class="journey-date-shortcuts" role="group" aria-label="Quick journey date"><button type="button" id="journeyToday" aria-pressed="false" onclick="setJourneyDate(0)">Today</button><button type="button" id="journeyTomorrow" aria-pressed="false" onclick="setJourneyDate(1)">Tomorrow</button></div></div>
+                    <button type="button" class="booking-search-btn" onclick="searchBookingBuses()">🔎 Search</button>
                 </div>
             </div>
 
@@ -1072,25 +1176,27 @@ body{background:var(--rb-bg)!important;color:#263238}
 
             <div id="seatArea" class="seat-area">
                 <div class="booking-card">
-                    <div class="booking-head"><div><h3>💺 Select Your Seat</h3><p id="selectedBusBookingText">Choose one available seat.</p></div><span id="selectedSeatBadge" class="booking-badge">No Seat Selected</span></div>
+                    <div class="booking-head"><div><h3>💺 Select Seats</h3><p id="selectedBusBookingText">Choose up to 8 available seats.</p></div><span id="selectedSeatBadge" class="booking-badge">No Seat Selected</span></div>
                     <div class="seat-layout">
-                        <div class="seat-panel">
-                            <h3>🚌 Seat Layout</h3>
-                            <div class="panel-sub">Front of the bus ↑</div>
-                            <div id="seatGrid" class="seat-grid"></div>
-                            <div class="seat-legend">
-                                <span><i class="seat-dot available-dot"></i>Available</span>
+                        <div class="seat-panel redbus-seat-panel">
+                            <div class="redbus-seat-title"><div><h3>🚌 Sleeper berth selection</h3><div class="panel-sub" id="seatDeckType">Lower and upper decks • choose one available berth</div></div><span class="coach-label">SLEEPER COACH</span></div>
+                            <div class="deck-pair" id="seatDeckPair"></div>
+                            <div class="seat-legend berth-legend">
+                                <span><i class="seat-dot berth-available-dot"></i>Available</span>
+                                <span><i class="seat-dot ladies-dot"></i>Ladies berth</span>
                                 <span><i class="seat-dot selected-dot"></i>Selected</span>
-                                <span><i class="seat-dot booked-dot"></i>Booked</span>
+                                <span><i class="seat-dot booked-dot"></i>Sold / booked</span>
                             </div>
                         </div>
                         <div class="passenger-panel">
                             <h3>👤 Passenger Details</h3>
-                            <div class="panel-sub">Demo booking details</div>
+                            <div class="panel-sub">Passenger, boarding and drop details</div>
                             <div class="passenger-form">
                                 <label>PASSENGER NAME<input id="passengerName" type="text" placeholder="Enter passenger name"></label>
                                 <label>AGE<input id="passengerAge" type="number" min="1" max="100" placeholder="Enter age"></label>
                                 <label>CONTACT NUMBER<input id="passengerContact" type="tel" maxlength="10" placeholder="10-digit mobile number"></label>
+                                <label>BOARDING POINT<select id="boardingPoint" aria-label="Select boarding point"></select></label>
+                                <label>DROPPING POINT<select id="droppingPoint" aria-label="Select dropping point"></select></label>
                                 <label style="grid-column:1/-1;display:flex;align-items:center;gap:8px"><input id="ticketAlertsOptIn" type="checkbox" style="width:auto">Send booking ticket and ETA by WhatsApp + SMS (Twilio required)</label>
                             </div>
                             <div class="fare-box"><span>Total Fare</span><span id="bookingFare">₹0</span></div>
@@ -1106,7 +1212,7 @@ body{background:var(--rb-bg)!important;color:#263238}
                                 <h3>🎫 Digital Bus Ticket</h3>
                                 <p>AI BUS ARRIVAL • SMART TRAVEL</p>
                             </div>
-                            <span class="ticket-status">✓ CONFIRMED</span>
+                            <span class="ticket-status" id="ticketStatus">✓ CONFIRMED</span>
                         </div>
 
                         <div class="ticket-body">
@@ -1132,13 +1238,15 @@ body{background:var(--rb-bg)!important;color:#263238}
 
                             <div class="ticket-grid">
                                 <div class="ticket-item"><small>BUS OPERATOR</small><b id="ticketBus">---</b></div>
+                                <div class="ticket-item"><small>BOARDING POINT</small><b id="ticketBoarding">---</b></div>
+                                <div class="ticket-item"><small>DROPPING POINT</small><b id="ticketDropping">---</b></div>
                                 <div class="ticket-item"><small>TRAVEL DATE</small><b id="ticketDate">---</b></div>
                                 <div class="ticket-item"><small>TRAVEL TIME</small><b id="ticketTime">---</b></div>
                                 <div class="ticket-item"><small>SEAT</small><b id="ticketSeat">---</b></div>
                                 <div class="ticket-item"><small>PASSENGER</small><b id="ticketPassenger">---</b></div>
                                 <div class="ticket-item"><small>AGE</small><b id="ticketAge">---</b></div>
                                 <div class="ticket-item"><small>CONTACT</small><b id="ticketContact">---</b></div>
-                                <div class="ticket-item"><small>STATUS</small><b>CONFIRMED</b></div>
+                                <div class="ticket-item"><small>STATUS</small><b id="ticketStatusDetail">CONFIRMED</b></div>
                             </div>
 
                             <div class="ticket-fare">
@@ -1159,7 +1267,7 @@ body{background:var(--rb-bg)!important;color:#263238}
                         </div>
 
                         <div class="ticket-note">
-                            Please keep this digital ticket for your journey. • Demo project booking
+                            Please keep this digital ticket for your journey. • Verify using the QR code above.
                         </div>
                     </div>
 
@@ -1167,8 +1275,20 @@ body{background:var(--rb-bg)!important;color:#263238}
             </div>
 
             <div class="booking-card">
-                <div class="booking-head"><div><h3>📋 My Bookings</h3><p>Confirmed bookings saved in this browser for the project demo.</p></div><button class="cancel-booking" onclick="clearAllBookings()">🗑️ Clear</button></div>
+                <div class="booking-head"><div><h3>📋 My Bookings</h3><p>Booking history loaded from your MySQL account.</p></div><button class="track-booking" onclick="renderMyBookings()">↻ Refresh</button></div>
                 <div id="myBookings" class="my-booking"><div class="booking-empty">📋 No bookings yet. Your confirmed bookings will appear here.</div></div>
+            </div>
+            <div class="booking-card" style="margin-top:18px">
+                <div class="booking-head"><div><h3>⭐ Passenger Feedback</h3><p id="feedbackSummary">Loading passenger ratings…</p></div></div>
+                <div class="feedback-form" style="display:grid;grid-template-columns:1fr 120px;gap:10px;padding:4px 0 18px">
+                    <select id="feedbackBooking" aria-label="Completed booking for feedback"><option value="">Select a completed booking</option></select>
+                    <select id="feedbackRating" aria-label="Star rating"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select>
+                    <label>Driver rating<select id="driverRating" aria-label="Driver rating"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select></label>
+                    <label>Cleanliness rating<select id="cleanlinessRating" aria-label="Cleanliness rating"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select></label>
+                    <textarea id="feedbackReview" maxlength="1200" placeholder="How was your journey?" style="grid-column:1/-1;min-height:80px;padding:12px;border-radius:10px"></textarea>
+                    <button class="booking-confirm-btn" style="grid-column:1/-1;justify-self:start" onclick="submitPassengerFeedback()">Submit review</button>
+                </div>
+                <div id="feedbackReviews" aria-live="polite"></div>
             </div>
         </div>
 
@@ -1209,7 +1329,7 @@ body{background:var(--rb-bg)!important;color:#263238}
                 </div>
                 <div class="chatbot">
                     <div class="chat-header"><div class="bot-icon">🤖</div><div><h2>AI Bus Assistant</h2><p>● Online • Ready to help with buses, routes and ETA</p></div></div>
-                    <div class="quick-questions"><button class="quick-btn" onclick="quickQuestion('Where is Chennai Express?')">🚌 Bus Location</button><button class="quick-btn" onclick="quickQuestion('When will Chennai Express arrive?')">⏱️ Bus Arrival</button><button class="quick-btn" onclick="quickQuestion('Tell me all buses')">🗺️ Bus List</button></div>
+                    <div class="quick-questions"><button class="quick-btn" onclick="quickQuestion('Where is B001?')">🚌 Bus Location</button><button class="quick-btn" onclick="quickQuestion('How does arrival prediction work?')">⏱️ Arrival ETA</button><button class="quick-btn" onclick="quickQuestion('How do I book a bus?')">🎟️ Booking help</button><button class="quick-btn" onclick="quickQuestion('How do I cancel a booking?')">✕ Cancellation</button><button class="quick-btn" onclick="quickQuestion('What are the support FAQs?')">❔ Support FAQ</button></div>
                     <div class="ai-toolbar"><button class="clear-chat-btn" onclick="clearChat()">🗑️ Clear Chat</button><button class="quick-btn" onclick="startTamilVoice()">🎙️ தமிழ் பேச</button><button class="quick-btn" id="voiceReplyToggle" onclick="toggleVoiceReply()">🔊 Voice reply: Off</button></div>
                     <div class="chat-messages" id="chatMessages"><div class="message bot-message">👋 Hello! I'm your AI Bus Assistant.<br><br>Ask me about any bus by its <b>name or city</b>.<br><br>Example: <b>Where is Chennai Express?</b></div></div>
                     <div class="chat-input-area"><input type="text" id="chatInput" class="chat-input" placeholder="Ask about a bus name or city..." autocomplete="off"><button class="send-btn" onclick="sendMessage()">➤</button></div>
@@ -1252,7 +1372,7 @@ body{background:var(--rb-bg)!important;color:#263238}
             <div class="admin-panel-head">
                 <div>
                     <h3>🎫 Recent Bookings</h3>
-                    <p>Bookings loaded from the SQLite booking API.</p>
+                    <p>Bookings loaded from the MySQL booking API.</p>
                 </div>
                 <button class="admin-refresh" onclick="loadAdminDashboard()">↻ Refresh</button>
             </div>
@@ -1283,6 +1403,9 @@ body{background:var(--rb-bg)!important;color:#263238}
             <div class="booking-field"><label>LAYOUT</label><select id="fleetLayout"><option>Sleeper</option><option>Seater</option></select></div>
             <div class="booking-field"><label>AC</label><select id="fleetAc"><option value="true">AC</option><option value="false">Non-AC</option></select></div>
             <div class="booking-field"><label>SEAT CAPACITY</label><input id="fleetCapacity" type="number" value="36" min="1" max="100"></div>
+            <div class="booking-field"><label>BERTH TYPE</label><select id="fleetBerthType"><option>Single</option><option>Double</option></select></div>
+            <div class="booking-field"><label>RATING (0–5)</label><input id="fleetRating" type="number" value="0" min="0" max="5" step="0.1"></div>
+            <label class="booking-cancel-filter"><input id="fleetFreeCancellation" type="checkbox"> Free cancellation</label>
         </div><button class="booking-search-btn" onclick="addFleetBus()" style="margin-top:10px">Add bus</button>
     </div>
     <div class="admin-panel"><div class="admin-panel-head"><div><h3>🛣️ Route Setup</h3><p>Set stops, departure and base fare for a fleet bus.</p></div></div>
@@ -1298,6 +1421,10 @@ body{background:var(--rb-bg)!important;color:#263238}
         </div><div id="operatorList" style="margin-top:14px"></div>
     </div>
 </div>
+<div class="admin-grid" style="margin-top:18px">
+    <div class="admin-panel"><div class="admin-panel-head"><div><h3>👥 User Accounts</h3><p>Review accounts and adjust roles.</p></div></div><div id="adminUsersList">Loading users…</div></div>
+    <div class="admin-panel"><div class="admin-panel-head"><div><h3>⭐ Passenger Reviews</h3><p>Recent ratings and comments.</p></div></div><div id="adminFeedbackList">Loading reviews…</div></div>
+</div>
 </div>
 
 <div id="driverSection" class="section">
@@ -1311,25 +1438,31 @@ body{background:var(--rb-bg)!important;color:#263238}
 </div>
 
 <div id="reportsSection" class="section">
-            <div class="report-hero"><div><h2>📊 Fleet Reports & Analytics</h2><p>Professional operational overview based on the current project data and prediction history.</p></div><button class="report-refresh" onclick="updateReportChart();displayPredictionHistory();">↻ Refresh Analytics</button></div>
+            <div class="report-hero"><div><h2>📊 Fleet Reports & Analytics</h2><p>Professional operational overview based on the current project data and prediction history.</p></div><button class="report-refresh" onclick="updateReportChart()">↻ Refresh Analytics</button></div>
             <div class="kpi-grid">
                 <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">FLEET SIZE</span><span class="kpi-icon">🚌</span></div><div class="kpi-value">90</div><div class="kpi-meta">Total tracked buses</div></div>
                 <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">RUNNING</span><span class="kpi-icon">🟢</span></div><div class="kpi-value" id="reportRunning">22</div><div class="kpi-meta">Active on network</div></div>
                 <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">STOPPED</span><span class="kpi-icon">🔴</span></div><div class="kpi-value" id="reportStopped">3</div><div class="kpi-meta">Currently inactive</div></div>
                 <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">PREDICTIONS</span><span class="kpi-icon">🤖</span></div><div class="kpi-value" id="predictionCount">0</div><div class="kpi-meta">Saved prediction history</div></div>
+                <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">TOTAL BOOKINGS</span><span class="kpi-icon">🎟️</span></div><div class="kpi-value" id="reportBookingCount">0</div><div class="kpi-meta">MySQL booking records</div></div>
+                <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">DELAY ALERTS</span><span class="kpi-icon">⚠️</span></div><div class="kpi-value" id="reportDelayCount">0</div><div class="kpi-meta">Predictions over 5 minutes late</div></div>
             </div>
             <div class="analytics-grid">
                 <div class="analytics-card"><h3>📈 Fleet Utilization</h3><p>Running buses compared with total fleet.</p><div class="metric-row"><div class="metric-head"><span>Running</span><span id="fleetUtilValue">88%</span></div><div class="metric-track"><div class="metric-fill" id="fleetUtilBar" style="width:88%"></div></div></div><div class="metric-row"><div class="metric-head"><span>Stopped</span><span id="fleetStopValue">12%</span></div><div class="metric-track"><div class="metric-fill" id="fleetStopBar" style="width:12%"></div></div></div></div>
-                <div class="analytics-card"><h3>🤖 AI Prediction Activity</h3><p>Current history and project prediction baseline.</p><div class="metric-row"><div class="metric-head"><span>Saved history</span><span id="historyMetricValue">0</span></div><div class="metric-track"><div class="metric-fill" id="historyMetricBar" style="width:8%"></div></div></div><div class="metric-row"><div class="metric-head"><span>System baseline</span><span>285</span></div><div class="metric-track"><div class="metric-fill" style="width:92%"></div></div></div></div>
+                <div class="analytics-card"><h3>🤖 AI Prediction Activity</h3><p>Random Forest holdout validation and delay monitoring.</p><div class="metric-row"><div class="metric-head"><span>Saved predictions</span><span id="historyMetricValue">0</span></div><div class="metric-track"><div class="metric-fill" id="historyMetricBar" style="width:8%"></div></div></div><div id="modelValidationMetrics" style="margin-top:14px;color:#475569;font-size:11px">Loading holdout validation…</div></div>
             </div>
             <div class="analytics-card"><div class="premium-panel-head"><div><h3>📋 Prediction History</h3><p>Latest AI ETA requests saved in this browser.</p></div><button class="clear-chat-btn" onclick="clearPredictionHistory()">🗑️ Clear History</button></div><div class="report-table-wrap" id="professionalHistoryTable"><p style="color:#64748b;font-size:11px">No prediction history yet.</p></div></div>
-            <div class="analytics-card" style="margin-top:18px"><h3>📊 System Overview</h3><p>Operational snapshot</p><div class="chart" style="margin-bottom:0"><div class="bar-wrap"><div class="bar-value" id="chartRunningValue">22</div><div class="bar" id="barRunning" style="height:75%"></div><div class="bar-label">Running</div></div><div class="bar-wrap"><div class="bar-value" id="chartStoppedValue">3</div><div class="bar" id="barStopped" style="height:15%"></div><div class="bar-label">Stopped</div></div><div class="bar-wrap"><div class="bar-value" id="chartPredictionValue">285</div><div class="bar" id="barPredictions" style="height:92%"></div><div class="bar-label">Predictions</div></div></div></div>
+            <div class="analytics-grid" style="margin-top:18px">
+                <div class="analytics-card"><h3>🎟️ Total Bookings by Day</h3><p>Bookings grouped by creation date.</p><div class="report-chart-box"><canvas id="bookingTrendChart" aria-label="Total bookings by day chart"></canvas></div></div>
+                <div class="analytics-card"><h3>🛣️ Popular Routes</h3><p>Confirmed bookings by route.</p><div class="report-chart-box"><canvas id="routePopularityChart" aria-label="Popular bus routes chart"></canvas></div></div>
+                <div class="analytics-card"><h3>💰 Daily Revenue</h3><p>Confirmed fares grouped by booking date.</p><div class="report-chart-box"><canvas id="dailyRevenueChart" aria-label="Daily revenue chart"></canvas></div></div>
+            </div>
         </div>
     </main>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
 
 <script>
@@ -2529,7 +2662,7 @@ function displayBusImages(){
     grid.innerHTML = buses.map(function(bus){
 
         return `
-            <div class="bus-image-card">
+            <div class="bus-image-card" data-bus-number="${bus.number}">
 
                 <img
                     src="/static/images/buses/${bus.number}.jpg"
@@ -2574,48 +2707,100 @@ function togglePassword(){
     }
 }
 
+function applyTheme(theme){
+    const active = theme === "dark" ? "dark" : "light";
+    document.body.dataset.uiTheme = active;
+    const button = document.getElementById("themeToggle");
+    if(button){
+        button.textContent = active === "dark" ? "☀️ Light mode" : "🌙 Dark mode";
+        button.setAttribute("aria-label", active === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    }
+}
 
-/* Existing login credentials and validation are unchanged */
-function login(){
+function toggleTheme(){
+    const next = document.body.dataset.uiTheme === "dark" ? "light" : "dark";
+    document.body.classList.add("theme-transition");
+    applyTheme(next);
+    try{ localStorage.setItem("aiBusTheme", next); }catch(error){}
+    window.setTimeout(function(){ document.body.classList.remove("theme-transition"); }, 320);
+}
 
-const username = document.getElementById("username").value.trim();
-const password = document.getElementById("password").value.trim();
+function initializeAppearance(){
+    let saved = "light";
+    try{ saved = localStorage.getItem("aiBusTheme") || "light"; }catch(error){}
+    applyTheme(saved);
+}
 
-if(username === "user" && password === "1234"){
+async function loadDashboardNotifications(){
+    const container = document.getElementById("dashboardNotifications");
+    if(!container) return;
+    if(!window.currentUser){ container.textContent = "Sign in to see your delay alerts."; return; }
+    container.textContent = "Checking recent predictions…";
+    try{
+        const response = await fetch("/api/notifications", {credentials:"same-origin"});
+        const data = await response.json();
+        if(!response.ok || !data.success) throw new Error(data.error || "Could not load alerts");
+        const alerts = Array.isArray(data.notifications) ? data.notifications : [];
+        const badge=document.getElementById("notificationBadge");
+        if(badge) badge.textContent=String(Number(data.unread_count)||0);
+        if(!alerts.length){ container.textContent = "No travel notifications yet."; return; }
+        container.innerHTML = alerts.map(function(alert){
+            const title=escapeBookingText(alert.title||"Travel update");
+            const message=escapeBookingText(alert.message||"");
+            const time = String(alert.created_at || "").replace("T", " ").slice(0, 16);
+            const unread=Number(alert.is_read)===0;
+            return '<div class="delay-alert-item" style="padding:12px 14px;margin:8px 0;border-radius:12px;background:'+(unread?'rgba(37,99,235,.10)':'rgba(148,163,184,.08)')+';border-left:4px solid '+(unread?'#2563eb':'#94a3b8')+'"><b>'+title+'</b><div>'+message+'</div><small style="display:block;margin-top:5px;opacity:.7">'+time+(unread?' · UNREAD':'')+'</small></div>';
+        }).join("");
+    }catch(error){ container.textContent = "Delay alerts are temporarily unavailable."; }
+}
 
-    window.currentRole = "user";
+async function markNotificationsRead(){
+    try{
+        const response=await fetch("/api/notifications/read",{method:"POST",credentials:"same-origin"});
+        const data=await response.json();
+        if(!response.ok||!data.success) throw new Error(data.message||"Could not mark notifications read.");
+        await loadDashboardNotifications();
+    }catch(error){alert(error.message||"Notifications are unavailable.");}
+}
 
-    document.getElementById("loginPage").style.display="none";
-    document.getElementById("dashboard").style.display="block";
-    document.getElementById("adminNav").style.display="none";
+function openNotificationCenter(){
+    showSection("dashboardSection");
+    loadDashboardNotifications();
+    const panel=document.getElementById("delayNotificationsPanel");
+    if(panel) panel.scrollIntoView({behavior:"smooth",block:"center"});
+}
 
+
+function enterDashboard(user){
+    window.currentUser = user;
+    window.currentRole = user.role || "user";
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+    const dashboardLoader=document.getElementById("dashboardLoading");
+    if(dashboardLoader) dashboardLoader.classList.add("is-visible");
+    document.getElementById("adminNav").style.display = window.currentRole === "admin" ? "inline-flex" : "none";
+    document.getElementById("message").textContent = "";
     setTimeout(function(){
         initProfessionalDashboard();
-        showSection("bookingSection");
-    },120);
-
-}
-else if(username === "admin" && password === "admin123"){
-
-    window.currentRole = "admin";
-
-    document.getElementById("loginPage").style.display="none";
-    document.getElementById("dashboard").style.display="block";
-    document.getElementById("adminNav").style.display="inline-flex";
-
-    setTimeout(function(){
-        initProfessionalDashboard();
-        loadAdminDashboard();
-    },120);
-
-}
-else{
-
-    document.getElementById("message").innerHTML =
-    "Invalid Username or Password";
-
+        showSection("dashboardSection");
+        renderMyBookings();
+        loadPassengerFeedback();
+        loadDashboardNotifications();
+        if(window.currentRole === "admin") loadAdminDashboard();
+    }, 120);
 }
 
+async function login(){
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+    if(!username || !password){ message.textContent = "Enter your username and password."; return; }
+    try{
+        const response = await fetch("/api/login", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username,password})});
+        const data = await response.json();
+        if(!response.ok || !data.success){ message.textContent = data.message || "Login failed."; return; }
+        enterDashboard(data.user);
+    }catch(error){ message.textContent = "Could not connect to the Flask server."; }
 }
 
 
@@ -2624,9 +2809,38 @@ else{
 ====================================================== */
 
 function registerUser(){
+    const panel = document.getElementById("registerPanel");
+    panel.hidden = !panel.hidden;
+    document.getElementById("message").textContent = "";
+    if(!panel.hidden) document.getElementById("registerFullName").focus();
+}
 
-alert("Registration Successful!");
+async function submitRegistration(){
+    const payload = {
+        full_name:document.getElementById("registerFullName").value.trim(),
+        username:document.getElementById("registerUsername").value.trim(),
+        email:document.getElementById("registerEmail").value.trim(),
+        phone:document.getElementById("registerPhone").value.trim(),
+        password:document.getElementById("registerPassword").value
+    };
+    const message = document.getElementById("message");
+    try{
+        const response = await fetch("/api/signup", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+        const data = await response.json();
+        if(!response.ok || !data.success){ message.textContent = data.message || "Registration failed."; return; }
+        document.getElementById("username").value = payload.username;
+        document.getElementById("password").value = "";
+        document.getElementById("registerPanel").hidden = true;
+        message.textContent = data.message || "Account created. Log in to continue.";
+    }catch(error){ message.textContent = "Could not connect to the Flask server."; }
+}
 
+async function restoreSession(){
+    try{
+        const response = await fetch("/api/session", {headers:{Accept:"application/json"}});
+        const data = await response.json();
+        if(response.ok && data.authenticated && data.user) enterDashboard(data.user);
+    }catch(error){ /* The login form remains available if the session check fails. */ }
 }
 
 
@@ -2650,20 +2864,16 @@ document.body.innerHTML =
    LOGOUT
 ====================================================== */
 
-function logout(){
-
-document.getElementById("dashboard").style.display="none";
-
-document.getElementById("loginPage").style.display="flex";
-
-document.getElementById("username").value="";
-
-document.getElementById("password").value="";
-
-document.getElementById("adminNav").style.display="none";
-
-window.currentRole = "user";
-
+async function logout(){
+    try{ await fetch("/api/logout", {method:"POST"}); }catch(error){}
+    document.getElementById("dashboard").style.display="none";
+    document.getElementById("loginPage").style.display="flex";
+    document.getElementById("username").value="";
+    document.getElementById("password").value="";
+    document.getElementById("adminNav").style.display="none";
+    document.getElementById("message").textContent="You have been logged out.";
+    window.currentUser = null;
+    window.currentRole = "user";
 }
 
 
@@ -2691,7 +2901,9 @@ if(clickedLink){
 }
 
 if(sectionId === "mapSection"){
-    setTimeout(function(){ if(typeof map !== "undefined"){ map.invalidateSize(); } },200);
+    setTimeout(function(){
+        if(window.smartBusMap && window.focusSelectedBus) window.focusSelectedBus();
+    },200);
 }
 
 if(sectionId === "reportsSection"){ updateReportChart(); }
@@ -2757,7 +2969,7 @@ async function loadAdminDashboard(){
         if(!recent.length){
 
             bookingList.innerHTML =
-                '<div class="booking-empty">🎫 No bookings found in SQLite yet.</div>';
+                '<div class="booking-empty">🎫 No bookings found in MySQL yet.</div>';
 
         }else{
 
@@ -2803,7 +3015,7 @@ async function loadAdminDashboard(){
         bookingCountEl.textContent = "—";
 
         bookingList.innerHTML =
-            '<div class="booking-empty">⚠️ Could not load SQLite bookings. Make sure Flask is running.</div>';
+            '<div class="booking-empty">⚠️ Could not load MySQL bookings. Make sure Flask and MySQL are running.</div>';
 
     }
 
@@ -2831,6 +3043,29 @@ async function loadAdminDashboard(){
 
     const [stats] = await Promise.all([fetch("/api/analytics").then(r => r.json()), loadOperators()]);
     document.getElementById("adminRevenue").textContent = "₹" + Math.round(stats.revenue || 0).toLocaleString("en-IN");
+    loadAdminManagement();
+}
+
+async function loadAdminManagement(){
+    try{
+        const [usersResponse,feedbackResponse]=await Promise.all([fetch("/api/admin/users"),fetch("/api/admin/feedback")]);
+        if(!usersResponse.ok||!feedbackResponse.ok) throw new Error("Admin data unavailable");
+        const users=await usersResponse.json(), reviews=await feedbackResponse.json();
+        document.getElementById("adminUsersList").innerHTML=users.map(u=>'<div class="admin-status-row"><div><b>'+escapeBookingText(u.full_name||u.username)+'</b><div class="admin-bus-loc">'+escapeBookingText(u.email)+' • '+escapeBookingText(u.username)+'</div></div><select aria-label="Role for '+escapeBookingText(u.username)+'" onchange="setUserRole(\''+escapeBookingText(u.username)+'\',this.value)"><option value="user" '+(u.role==='user'?'selected':'')+'>User</option><option value="admin" '+(u.role==='admin'?'selected':'')+'>Admin</option></select></div>').join("")||"No users found.";
+        document.getElementById("adminFeedbackList").innerHTML=reviews.map(r=>'<div class="admin-status-row"><div><b>'+escapeBookingText(r.username)+' • '+"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))+'</b><div class="admin-bus-loc">Driver '+(Number(r.driver_rating)||0)+'/5 · Cleanliness '+(Number(r.cleanliness_rating)||0)+'/5<br>'+escapeBookingText(r.booking_id||"")+' — '+escapeBookingText(r.review)+'</div></div></div>').join("")||"No passenger reviews yet.";
+        document.getElementById("adminUserCount").textContent=users.length;
+    }catch(error){
+        document.getElementById("adminUsersList").textContent="Could not load user accounts.";
+        document.getElementById("adminFeedbackList").textContent="Could not load passenger reviews.";
+    }
+}
+
+async function setUserRole(username,role){
+    try{
+        const response=await fetch("/api/admin/users",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username,role})});
+        const data=await response.json();
+        if(!response.ok){alert(data.message||"Role update failed.");loadAdminManagement();return;}
+    }catch(error){alert("Could not update account role.");loadAdminManagement();}
 }
 
 
@@ -2872,7 +3107,66 @@ const bookingRoutes = [
 ];
 
 let selectedBooking = null;
-let selectedSeat = null;
+let selectedSeats = [];
+
+function escapeBookingText(value){
+    return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch]);
+}
+
+function departureMinutes(value){
+    const match=/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i.exec(String(value||""));
+    if(!match) return 6*60;
+    let hour=Number(match[1]);
+    if(match[3] && match[3].toUpperCase()==="PM" && hour<12) hour+=12;
+    if(match[3] && match[3].toUpperCase()==="AM" && hour===12) hour=0;
+    return hour*60+Number(match[2]);
+}
+
+function clockLabel(totalMinutes){
+    const minutes=((totalMinutes%1440)+1440)%1440;
+    const hour24=Math.floor(minutes/60), hour=hour24%12||12;
+    return String(hour).padStart(2,"0")+":"+String(minutes%60).padStart(2,"0")+(hour24>=12?" PM":" AM");
+}
+
+function routeDistanceFor(from,to){
+    const a=String(from||"").toLowerCase(), b=String(to||"").toLowerCase(), key=[a,b].sort().join("|");
+    const known={
+        "chennai|coimbatore":500,"chennai|madurai":460,"chennai|tirunelveli":625,"chennai|trichy":330,
+        "chennai|salem":345,"chennai|nagercoil":700,"coimbatore|madurai":215,"coimbatore|tirunelveli":390,
+        "coimbatore|trichy":220,"madurai|tirunelveli":160,"madurai|rameswaram":170,"madurai|trichy":135,
+        "chennai|tiruppur":475,"chennai|erode":400,"chennai|thanjavur":340,"chennai|villupuram":165,
+        "chennai|cuddalore":185,"chennai|kanchipuram":75
+    };
+    if(known[key]) return known[key];
+    const signature=key.split("").reduce((sum,char)=>sum+char.charCodeAt(0),0);
+    return 180+(signature%360);
+}
+
+function routeStopsFor(from,to,configured,listedRoute,distance,travelMinutes,departure){
+    const configuredPoints=(configured&&Array.isArray(configured.points))?configured.points.slice().sort((a,b)=>Number(a.sequence_no)-Number(b.sequence_no)).map(point=>String(point.location_name||"").trim()).filter(Boolean):[];
+    let names=String(configured && configured.stops || listedRoute && listedRoute.stops || "").split(",").map(x=>x.trim()).filter(Boolean);
+    if(!names.length){
+        const routeKey=(from+"|"+to).toLowerCase();
+        const known={
+            "coimbatore|tirunelveli":["Tiruppur","Erode","Salem","Trichy","Madurai","Kayathar Toll Gate"],
+            "tirunelveli|coimbatore":["Kayathar Toll Gate","Madurai","Trichy","Salem","Erode","Tiruppur"],
+            "coimbatore|chennai":["Tiruppur","Erode","Salem","Villupuram"],
+            "chennai|coimbatore":["Villupuram","Salem","Erode","Tiruppur"],
+            "chennai|madurai":["Villupuram","Trichy","Dindigul"],
+            "madurai|chennai":["Dindigul","Trichy","Villupuram"],
+            "chennai|tirunelveli":["Villupuram","Trichy","Madurai","Kayathar Toll Gate"],
+            "tirunelveli|chennai":["Kayathar Toll Gate","Madurai","Trichy","Villupuram"],
+            "coimbatore|madurai":["Tiruppur","Dharapuram","Dindigul"]
+        };
+        names=known[routeKey] || [];
+        if(!names.length) names=[from+" Central Bus Stand", "Highway stop", to+" Bus Stand"];
+    }
+    const boardingPoints={chennai:"Omni Bus Stand",coimbatore:"Gandhipuram",tirunelveli:"Tirunelveli New Bus Stand",madurai:"Mattuthavani Bus Stand",trichy:"Central Bus Stand",salem:"Salem Central Bus Stand"};
+    const droppingPoints={chennai:"Omni Bus Stand",coimbatore:"Gandhipuram",tirunelveli:"Tirunelveli New Bus Stand",madurai:"Mattuthavani Bus Stand",trichy:"Central Bus Stand",salem:"Salem Central Bus Stand"};
+    const points=configuredPoints.length>=2?configuredPoints:[boardingPoints[from.toLowerCase()] || from+" Boarding Point",...names,droppingPoints[to.toLowerCase()] || to+" Drop Point"];
+    const start=departureMinutes(departure);
+    return points.map((name,index)=>({name,time:clockLabel(start+Math.round(travelMinutes*index/(points.length-1)))}));
+}
 
 async function initBooking(){
     const from = document.getElementById("bookingFrom");
@@ -2883,7 +3177,7 @@ async function initBooking(){
     let savedRoutes = [];
     try { savedRoutes = await (await fetch("/api/routes")).json(); } catch(e) {}
     const cities = [...new Set([...bookingRoutes.flatMap(r => [r.from,r.to]), ...savedRoutes.flatMap(r=>[r.from_location,r.to_location,...r.stops.split(",").map(s=>s.trim())]), ...buses.map(b => b.location).filter(Boolean)])].sort();
-    const options = '<option value="">Select city</option>' + cities.map(c => '<option value="'+c+'">'+c+'</option>').join('');
+    const options = '<option value="">Select city</option>' + cities.map(c => '<option value="'+escapeBookingText(c)+'">'+escapeBookingText(c)+'</option>').join('');
     from.innerHTML = options;
     to.innerHTML = options;
 
@@ -2891,20 +3185,58 @@ async function initBooking(){
     const iso = new Date(today.getTime() - today.getTimezoneOffset()*60000).toISOString().slice(0,10);
     date.min = iso;
     if(!date.value) date.value = iso;
+    updateJourneyDateShortcuts();
+    date.addEventListener("change",()=>{
+        updateJourneyDateShortcuts();
+        if(from.value&&to.value) searchBookingBuses();
+    });
     renderMyBookings();
     loadLatestDigitalTicket();
-    ["filterBusType","filterAc","filterLayout","filterStop"].forEach(id => {
-        const control = document.getElementById(id);
-        control.addEventListener(id === "filterStop" ? "input" : "change", () => {
-            if(document.getElementById("bookingFrom").value && document.getElementById("bookingTo").value) searchBookingBuses();
-        });
+    document.getElementById("boardingPoint").addEventListener("change",()=>keepJourneyPointOrder("boarding"));
+    document.getElementById("droppingPoint").addEventListener("change",()=>keepJourneyPointOrder("dropping"));
+}
+
+function swapBookingLocations(){
+    const from=document.getElementById("bookingFrom"),to=document.getElementById("bookingTo");
+    if(!from||!to) return;
+    const value=from.value; from.value=to.value; to.value=value;
+    if(from.value&&to.value) searchBookingBuses();
+}
+
+function localJourneyDate(offsetDays){
+    const day=new Date();
+    day.setDate(day.getDate()+offsetDays);
+    return new Date(day.getTime()-day.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+
+function updateJourneyDateShortcuts(){
+    const selected=document.getElementById("bookingDate")?.value;
+    const today=document.getElementById("journeyToday"),tomorrow=document.getElementById("journeyTomorrow");
+    [[today,localJourneyDate(0)],[tomorrow,localJourneyDate(1)]].forEach(([button,date])=>{
+        if(!button) return;
+        const active=selected===date;
+        button.classList.toggle("active",active);
+        button.setAttribute("aria-pressed",String(active));
     });
+}
+
+function setJourneyDate(offsetDays){
+    if(offsetDays!==0&&offsetDays!==1) return;
+    const date=document.getElementById("bookingDate");
+    if(!date) return;
+    date.value=localJourneyDate(offsetDays);
+    updateJourneyDateShortcuts();
+    if(date.value&&document.getElementById("bookingFrom").value&&document.getElementById("bookingTo").value){
+        searchBookingBuses();
+    }
 }
 
 async function addFleetBus(){
     const payload = {bus_number:document.getElementById("fleetNumber").value,bus_name:document.getElementById("fleetName").value,
         bus_type:document.getElementById("fleetType").value,layout:document.getElementById("fleetLayout").value,
-        ac:document.getElementById("fleetAc").value === "true",capacity:Number(document.getElementById("fleetCapacity").value)};
+        ac:document.getElementById("fleetAc").value === "true",capacity:Number(document.getElementById("fleetCapacity").value),
+        berth_type:document.getElementById("fleetBerthType").value,rating:Number(document.getElementById("fleetRating").value),
+        free_cancellation:document.getElementById("fleetFreeCancellation").checked};
     const response = await fetch("/api/fleet",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
     const data = await response.json(); alert(data.message || (data.success ? "Bus added." : "Could not add bus."));
 }
@@ -2979,7 +3311,6 @@ async function searchBookingBuses(){
     const matches = candidates.map((bus, index) => {
         const listedRoute = bookingRoutes.find(r => r.from === from && r.to === to && r.bus === bus.number);
         const configured = savedRoutes.find(r=>r.from_location===from && r.to_location===to && r.bus_number===bus.number);
-        if(savedFleet.length && !bus.fleet && !savedFleet.some(f=>f.bus_number===bus.number) && !listedRoute) return null;
         if(!listedRoute && !configured && !bus.fleet) return null;
         const weekend = [0,6].includes(new Date(date + "T00:00:00").getDay());
         const baseFare = configured ? configured.base_fare : (listedRoute ? listedRoute.fare : Math.max(150, Math.round(180 + ((index * 37) % 420))));
@@ -2992,6 +3323,10 @@ async function searchBookingBuses(){
         const nationalHoliday=["01-26","08-15","10-02"].includes(date.slice(5));
         const crowd=occupancy[bus.number] || {capacity:Number(fleet.capacity||20),booked:0,predicted:0,percent:0};
         const surge=(weekend?0.15:0)+(nationalHoliday?0.20:0)+([7,8,9,17,18,19,20].includes(hour)?0.10:0)+(crowd.percent>=70?0.10:0);
+        const routeDistance=Number((configured && configured.distance_km) || (listedRoute && listedRoute.distance_km) || routeDistanceFor(from,to));
+        const travelMinutes=Number((configured && configured.travel_minutes) || Math.round(routeDistance/(routeDistance>350?62:55)*60));
+        const timeline=routeStopsFor(from,to,configured,listedRoute,routeDistance,travelMinutes,departure);
+        const categoryHour=hour;
         return {
             from: from,
             to: to,
@@ -3001,16 +3336,15 @@ async function searchBookingBuses(){
             crowd:crowd,
             type: fleet.bus_type || ["Volvo", "Scania", "AC"][index % 3], ac: fleet.bus_number ? !!fleet.ac : index % 4 !== 0,
             layout: fleet.layout || (index % 2 ? "Sleeper" : "Seater"), capacity:Number(fleet.capacity || 20),
-            stops: configured ? [from, ...configured.stops.split(",").map(s=>s.trim()).filter(Boolean), to] : [from, "Boarding Point " + (index % 4 + 1), "Drop Point " + (index % 3 + 1), to]
+            operator: fleet.operator_name || (bus.name || bus.number),
+            rating: Number(fleet.rating || 0), berthType: fleet.berth_type || "Single",
+            freeCancellation: !!Number(fleet.free_cancellation || 0), sampleSchedule:!configured && !listedRoute,
+            departureHour:categoryHour,
+            highlights: [fleet.bus_number ? (fleet.ac ? "AC coach" : "Value fare") : (index % 4 ? "AC coach" : "Value fare"), fleet.layout || (index % 2 ? "Sleeper" : "Seater"), (configured || listedRoute) ? "Schedule listed" : "Sample schedule"],
+            distanceKm:routeDistance, travelMinutes:travelMinutes, timeline:timeline,
+            stops: timeline.map(point=>point.name)
         };
-    }).filter(Boolean).filter(r => {
-        const type = document.getElementById("filterBusType").value;
-        const ac = document.getElementById("filterAc").value;
-        const layout = document.getElementById("filterLayout").value;
-        const stop = document.getElementById("filterStop").value.trim().toLowerCase();
-        return (!type || r.type === type) && (!ac || (ac === "ac") === r.ac) &&
-            (!layout || r.layout === layout) && (!stop || r.stops.some(s => s.toLowerCase().includes(stop)));
-    });
+    }).filter(Boolean);
     count.innerText = matches.length + (matches.length === 1 ? " Bus" : " Buses");
 
     if(!matches.length){
@@ -3022,44 +3356,65 @@ async function searchBookingBuses(){
         const bus = buses.find(b => b.number === r.bus) || {name:(savedFleet.find(f=>f.bus_number===r.bus)||{}).bus_name,status:"Running"};
         const status = bus ? bus.status : "Running";
         const eta = bus && bus.status === "Running" ? (mapEtaCache[bus.number] || bus.previous_time) : null;
-        return '<div class="booking-bus-card">'+
-            
-            '<div><div class="booking-bus-name">🚌 '+(bus ? bus.name : r.bus+' Express')+'</div><div class="booking-route-text">'+r.type+' • '+(r.ac?'AC':'Non-AC')+' • '+r.layout+'<br>'+r.from+' → '+r.to+'</div></div>'+
-            '<div class="booking-time">🕐 '+r.time+'<div class="booking-route-text">⏱️ AI ETA '+(eta === null ? 'Stopped' : eta+' min')+'<br>Board: '+r.stops[1]+' • Drop: '+r.stops[2]+'<br>👥 Crowd estimate: '+r.crowd.predicted+'/'+r.crowd.capacity+' ('+r.crowd.percent+'%)<br>⚡ Surge +'+r.surgePercent+'%</div></div>'+
+        const timeline=r.timeline.map((point,i)=>'<div class="stop-point"><span>'+(i===0?'● ':i===r.timeline.length-1?'● ':'○ ')+escapeBookingText(point.name)+'</span><small>'+escapeBookingText(point.time)+'</small></div>').join('');
+        const routeSummary=r.stops.map(escapeBookingText).join(' → ');
+        return '<article class="booking-bus-card">'+
+            '<div><div class="booking-bus-name">🚌 '+escapeBookingText(bus.name || r.bus+' Express')+'</div><div class="booking-operator"><span>'+escapeBookingText(r.operator)+'</span><span class="booking-rating">'+(r.rating>0?'★ '+r.rating.toFixed(1):'Not rated')+'</span></div><div class="booking-route-text">'+escapeBookingText(r.type)+' • '+(r.ac?'AC':'Non-AC')+' • '+escapeBookingText(r.layout)+' • '+escapeBookingText(r.berthType)+' berth<br>'+escapeBookingText(r.from)+' → '+escapeBookingText(r.to)+'</div><div class="booking-highlights">'+r.highlights.map(x=>'<span class="booking-highlight">'+escapeBookingText(x)+'</span>').join('')+(r.freeCancellation?'<span class="booking-highlight">Free cancellation</span>':'')+'</div></div>'+
+            '<div class="booking-time">🕐 '+escapeBookingText(r.time)+'<div class="booking-route-text">⏱️ ETA '+(eta === null ? 'unavailable' : escapeBookingText(eta)+' min')+'<br>Travel '+Math.floor(r.travelMinutes/60)+'h '+(r.travelMinutes%60)+'m<br>👥 '+r.crowd.predicted+'/'+r.crowd.capacity+' seats forecast<br>⚡ Weekend/peak fare +'+r.surgePercent+'%</div></div>'+
             '<div class="booking-fare">₹'+r.fare+'</div>'+
-            '<button class="book-now" onclick="selectBookingBus('+index+')">Book Now →</button>'+
-            '</div>';
+            '<button class="book-now" onclick="selectBookingBus('+index+')">View seats →</button>'+
+            '<div class="booking-route-details"><div><div class="booking-route-meta"><span>📍 '+r.distanceKm+' km</span><span>⏱️ '+Math.floor(r.travelMinutes/60)+'h '+(r.travelMinutes%60)+'m</span><span>🛣️ Route details</span></div><div class="booking-route-text" style="line-height:1.8">'+routeSummary+'</div></div><div><b style="font-size:11px;color:#334155">Boarding & dropping timeline</b><div class="stop-timeline">'+timeline+'</div></div></div>'+
+            '</article>';
     }).join('');
     window.currentBookingResults = matches;
+}
+
+function populateBookingPoints(booking){
+    const boarding=document.getElementById("boardingPoint"), dropping=document.getElementById("droppingPoint");
+    if(!boarding||!dropping) return;
+    const points=(booking.timeline||[]).map(point=>String(point.name||"").trim()).filter(Boolean);
+    if(points.length<2) points.splice(0,points.length,booking.from,booking.to);
+    const options=points.map((point,index)=>'<option value="'+escapeBookingText(point)+'">'+(index===0?'🟢 ':'📍 ')+escapeBookingText(point)+'</option>').join("");
+    boarding.innerHTML=options;
+    dropping.innerHTML=options;
+    boarding.selectedIndex=0;
+    dropping.selectedIndex=points.length-1;
+}
+
+function keepJourneyPointOrder(changed){
+    const boarding=document.getElementById("boardingPoint"), dropping=document.getElementById("droppingPoint");
+    if(!boarding||!dropping) return;
+    const lastIndex=boarding.options.length-1;
+    if(changed==="boarding"&&boarding.selectedIndex>=lastIndex) boarding.selectedIndex=Math.max(0,lastIndex-1);
+    if(changed==="dropping"&&dropping.selectedIndex<=0) dropping.selectedIndex=Math.min(1,lastIndex);
+    if(boarding.selectedIndex>=dropping.selectedIndex){
+        if(changed==="boarding") dropping.selectedIndex=Math.min(boarding.selectedIndex+1,dropping.options.length-1);
+        else boarding.selectedIndex=Math.max(0,dropping.selectedIndex-1);
+    }
 }
 
 function selectBookingBus(index){
     const matches = window.currentBookingResults || [];
     selectedBooking = matches[index];
-    selectedSeat = null;
+    selectedSeats = [];
     if(!selectedBooking) return;
 
     document.getElementById("seatArea").style.display = "block";
     document.getElementById("selectedBusBookingText").innerText = selectedBooking.bus+' • '+selectedBooking.from+' → '+selectedBooking.to+' • '+selectedBooking.time;
-    document.getElementById("bookingFare").innerText = "₹"+selectedBooking.fare;
+    document.getElementById("bookingFare").innerText = "₹0";
     document.getElementById("bookingConfirmation").style.display = "none";
+    document.getElementById("digitalTicket").style.display = "none";
+    populateBookingPoints(selectedBooking);
     renderSeats();
     document.getElementById("seatArea").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 async function getBookedSeats(busNumber,date){
     try{
-        const response = await fetch("/api/bookings");
-        if(!response.ok) return [];
-        const bookings = await response.json();
-
-        return bookings
-            .filter(b =>
-                b.bus_number === busNumber &&
-                b.travel_date === date &&
-                b.status === "Confirmed"
-            )
-            .map(b => b.seat_number);
+        const response = await fetch("/api/seats?bus_number="+encodeURIComponent(busNumber)+"&travel_date="+encodeURIComponent(date));
+        if(!response.ok) throw new Error("Seat availability could not be loaded.");
+        const data = await response.json();
+        return Array.isArray(data.booked_seats) ? data.booked_seats : [];
     }catch(error){
         console.error("Could not load booked seats:", error);
         return [];
@@ -3067,24 +3422,60 @@ async function getBookedSeats(busNumber,date){
 }
 
 async function renderSeats(){
-    const grid = document.getElementById("seatGrid");
-    if(!grid || !selectedBooking) return;
+    const deckPair = document.getElementById("seatDeckPair");
+    if(!deckPair || !selectedBooking) return;
+    const booking = selectedBooking;
     const date = document.getElementById("bookingDate").value;
-    const booked = await getBookedSeats(selectedBooking.bus,date);
-    const half = Math.ceil((selectedBooking.capacity || 20) / 2);
-    booked.forEach(seat => { const match = /^S(\d+)$/.exec(seat); if(match){ const n=Number(match[1]); const mapped=n<=half?"L"+n:"U"+(n-half); if(!booked.includes(mapped)) booked.push(mapped); } });
-    let html = '<div style="grid-column:1/-1;font-weight:800;color:#64748b">LOWER BERTH / SEATS</div>';
-    for(let i=1;i<=half;i++){ const id="L"+i, isBooked=booked.includes(id);
-        html += '<button type="button" class="seat '+(isBooked?'booked':'')+' '+(selectedSeat===id?'selected':'')+'" '+(isBooked?'disabled':'onclick="chooseSeat(\''+id+'\')"')+'>'+id+'</button>'; }
-    html += '<div style="grid-column:1/-1;font-weight:800;color:#64748b;margin-top:10px">UPPER BERTH</div>';
-    for(let i=1;i<=Math.floor((selectedBooking.capacity || 20)/2);i++){ const id="U"+i, isBooked=booked.includes(id);
-        html += '<button type="button" class="seat '+(isBooked?'booked':'')+' '+(selectedSeat===id?'selected':'')+'" '+(isBooked?'disabled':'onclick="chooseSeat(\''+id+'\')"')+'>'+id+'</button>'; }
-    grid.innerHTML = html;
-    document.getElementById("selectedSeatBadge").innerText = selectedSeat ? "Seat "+selectedSeat : "No Seat Selected";
+    const booked = new Set((await getBookedSeats(booking.bus,date)).map(seat => String(seat).toUpperCase()));
+    if(booking !== selectedBooking) return;
+    const capacity = Math.max(1, Math.min(100, Number(booking.capacity) || 20));
+    const sleeper = String(booking.layout || "Seater").toLowerCase() === "sleeper";
+    const lowerCapacity=Math.ceil(capacity/2);
+    const upperCapacity=Math.max(1,Math.floor(capacity/2));
+    const seatFare = id => id.startsWith("L") ? 500 : (id.startsWith("U") ? (id === "U01" ? 1000 : 700) : (Number(booking.fare) || 0));
+    const seatButton = (id,deck,isMain) => {
+        const legacy = /^([LU])(\d+)$/.exec(id);
+        const compactId = id.replace(/^([SLU])0+(\d+)$/, "$1$2");
+        const legacyNumber = legacy ? (legacy[1] === "U" ? Math.ceil(capacity/2) : 0) + Number(legacy[2]) : 0;
+        const legacySeat = legacy ? "S"+legacyNumber : compactId;
+        const legacyPaddedSeat = legacy ? "S"+String(legacyNumber).padStart(2,"0") : compactId;
+        const isBooked = booked.has(id) || booked.has(compactId) || booked.has(legacySeat) || booked.has(legacyPaddedSeat);
+        const ladies = ["L02","L05","L08","L11","U03","U07","U11","U15"].includes(id);
+        const state = isBooked ? "sold" : (selectedSeats.includes(id) ? "selected" : (ladies ? "ladies" : "available"));
+        const icon = isBooked ? "✕" : "🛏️";
+        return '<button type="button" class="berth '+(isMain?'large-berth ':'')+state+'" aria-label="'+deck+' berth '+id+', '+state+', ₹'+seatFare(id)+'" title="'+(isBooked?'Sold':(ladies?'Ladies berth':'Available'))+'" '+(isBooked?'disabled':'onclick="chooseSeat(\''+id+'\')"')+'><span class="berth-icon">'+icon+'</span><span class="berth-number">'+id+'</span><span class="berth-price">₹'+seatFare(id)+'</span></button>';
+    };
+    const renderDeck = (deck,count) => {
+        const prefix=deck==="Lower"?"L":"U";
+        let right="";
+        for(let i=2;i<=count;i++) right += seatButton(prefix+String(i).padStart(2,"0"),deck,false);
+        return '<section class="deck-panel" aria-label="'+deck+' deck berth layout"><div class="deck-panel-head"><span>'+deck+' Deck</span><span class="deck-price-note">'+(deck==="Lower"?'₹500 berths':'₹700 berths · ₹1000 single')+'</span></div><div class="bus-cabin"><div class="cabin-front"><span class="toilet">🚻 Toilet</span><span class="front-label">FRONT OF BUS</span><span class="steering" aria-label="Steering wheel">🛞</span></div><div class="berth-layout">'+seatButton(prefix+'01',deck,true)+'<div class="right-berths">'+right+'</div></div></div></section>';
+    };
+    const title=document.getElementById("seatDeckType");
+    if(title) title.textContent=(sleeper?"Sleeper coach":"Coach")+" • choose a berth to continue";
+    if(sleeper){
+        deckPair.innerHTML=renderDeck("Lower",lowerCapacity)+renderDeck("Upper",upperCapacity);
+    }else{
+        let seats="";
+        for(let i=1;i<=capacity;i++){
+            const id="S"+String(i).padStart(2,"0");
+            const compact=id.replace(/^S0+/,"S");
+            const isBooked=booked.has(id)||booked.has(compact);
+            const state=isBooked?"sold":(selectedSeats.includes(id)?"selected":"available");
+            seats+='<button type="button" class="berth standard-seat '+state+'" aria-label="Seat '+id+', '+state+', ₹'+(Number(booking.fare)||0)+'" '+(isBooked?'disabled':'onclick="chooseSeat(\''+id+'\')"')+'><span class="berth-icon">'+(isBooked?'✕':'▰')+'</span><span class="berth-number">'+id+'</span><span class="berth-price">₹'+(Number(booking.fare)||0)+'</span></button>';
+        }
+        deckPair.innerHTML='<section class="deck-panel standard-seat-panel"><div class="deck-panel-head"><span>Seat Layout</span><span class="deck-price-note">₹'+(Number(booking.fare)||0)+' per seat</span></div><div class="standard-seats">'+seats+'</div></section>';
+    }
+    const badge=document.getElementById("selectedSeatBadge");
+    if(badge) badge.innerText=selectedSeats.length ? "Selected: "+selectedSeats.join(", ") : "No Berth Selected";
+    const fare=document.getElementById("bookingFare");
+    if(fare) fare.innerText="₹"+selectedSeats.reduce((sum,seat)=>sum+seatFare(seat),0);
 }
 
 function chooseSeat(seat){
-    selectedSeat = seat;
+    if(selectedSeats.includes(seat)) selectedSeats=selectedSeats.filter(item=>item!==seat);
+    else if(selectedSeats.length>=8){alert("You can select up to 8 seats in one booking.");return;}
+    else selectedSeats.push(seat);
     renderSeats();
 }
 
@@ -3095,8 +3486,8 @@ async function confirmBusBooking(){
         return;
     }
 
-    if(!selectedSeat){
-        alert("Please select a seat.");
+    if(!selectedSeats.length){
+        alert("Please select at least one available seat.");
         return;
     }
 
@@ -3104,6 +3495,8 @@ async function confirmBusBooking(){
     const age = document.getElementById("passengerAge").value.trim();
     const contact = document.getElementById("passengerContact").value.trim();
     const date = document.getElementById("bookingDate").value;
+    const boardingPoint = document.getElementById("boardingPoint").value;
+    const droppingPoint = document.getElementById("droppingPoint").value;
 
     if(!name){
         alert("Please enter passenger name.");
@@ -3128,12 +3521,21 @@ async function confirmBusBooking(){
         return;
     }
 
-    if(!confirm("Demo payment: Pay ₹" + selectedBooking.fare + " by simulated UPI/card? This will not charge real money.")) return;
+    const routePoints=(selectedBooking.timeline||[]).map(point=>String(point.name||""));
+    if(!boardingPoint||!droppingPoint||routePoints.indexOf(boardingPoint)<0||routePoints.indexOf(droppingPoint)<=routePoints.indexOf(boardingPoint)){
+        alert("Choose a boarding point before the dropping point on this route.");
+        return;
+    }
+
+    const seatFare = seat => seat.startsWith("L") ? 500 : (seat.startsWith("U") ? (seat === "U01" ? 1000 : 700) : Number(selectedBooking.fare));
+    const seatFares = Object.fromEntries(selectedSeats.map(seat=>[seat,seatFare(seat)]));
+    const fareAmount = Object.values(seatFares).reduce((sum,value)=>sum+value,0);
+    if(!confirm("Confirm " + selectedSeats.length + " seat(s) for ₹" + fareAmount + "? No payment gateway is connected.")) return;
 
     const bookedSeats = await getBookedSeats(selectedBooking.bus,date);
 
-    if(bookedSeats.includes(selectedSeat)){
-        alert("That seat is already booked. Please select another seat.");
+    if(selectedSeats.some(selected=>bookedSeats.some(seat => String(seat).toUpperCase() === selected.toUpperCase()))){
+        alert("One or more selected seats have already been booked. Please choose again.");
         await renderSeats();
         return;
     }
@@ -3148,13 +3550,16 @@ async function confirmBusBooking(){
         busName: busName,
         from: selectedBooking.from,
         to: selectedBooking.to,
+        boardingPoint: boardingPoint,
+        droppingPoint: droppingPoint,
         date: date,
         time: selectedBooking.time,
-        seat: selectedSeat,
+        seat: selectedSeats.join(", "),
+        seats: [...selectedSeats],
         passenger: name,
         age: age,
         contact: contact,
-        fare: selectedBooking.fare,
+        fare: fareAmount,
         status: "Confirmed",
         createdAt: new Date().toISOString()
     };
@@ -3165,14 +3570,18 @@ async function confirmBusBooking(){
             headers:{"Content-Type":"application/json"},
             body:JSON.stringify({
                 booking_id: record.id,
-                username: "user",
+                username: window.currentUser ? window.currentUser.username : "",
                 bus_number: record.bus,
                 bus_name: record.busName,
                 from_location: record.from,
                 to_location: record.to,
+                boarding_point: record.boardingPoint,
+                dropping_point: record.droppingPoint,
                 travel_date: record.date,
                 travel_time: record.time,
-                seat_number: record.seat,
+                seat_number: record.seats[0],
+                seat_numbers: record.seats,
+                seat_fares: seatFares,
                 passenger_name: record.passenger,
                 passenger_age: Number(record.age),
                 passenger_contact: record.contact,
@@ -3188,6 +3597,7 @@ async function confirmBusBooking(){
         }
 
         record.ticketToken = data.ticket_token;
+        record.id = data.booking_id || bookingId;
 
         localStorage.setItem("latestBusTicket", JSON.stringify(record));
 
@@ -3195,14 +3605,14 @@ async function confirmBusBooking(){
 
         confirmation.innerHTML =
             '<h3>✅ Booking Confirmed!</h3>' +
-            '<p>Your booking has been saved to the SQLite database.</p>' +
+            '<p>Your booking has been saved to the MySQL database.</p>' +
             '<div class="booking-confirm-grid">' +
-                '<div class="confirm-item"><small>BOOKING ID</small><b>' + bookingId + '</b></div>' +
-                '<div class="confirm-item"><small>BUS</small><b>' + record.bus + '</b></div>' +
-                '<div class="confirm-item"><small>ROUTE</small><b>' + record.from + ' → ' + record.to + '</b></div>' +
-                '<div class="confirm-item"><small>DATE</small><b>' + record.date + '</b></div>' +
-                '<div class="confirm-item"><small>SEAT</small><b>' + record.seat + '</b></div>' +
-                '<div class="confirm-item"><small>FARE</small><b>₹' + record.fare + '</b></div>' +
+                '<div class="confirm-item"><small>BOOKING ID</small><b>' + escapeBookingText(record.id) + '</b></div>' +
+                '<div class="confirm-item"><small>BUS</small><b>' + escapeBookingText(record.bus) + '</b></div>' +
+                '<div class="confirm-item"><small>ROUTE</small><b>' + escapeBookingText(record.from) + ' → ' + escapeBookingText(record.to) + '</b></div>' +
+                '<div class="confirm-item"><small>DATE</small><b>' + escapeBookingText(record.date) + '</b></div>' +
+                '<div class="confirm-item"><small>SEATS</small><b>' + escapeBookingText(record.seat) + '</b></div>' +
+                '<div class="confirm-item"><small>FARE</small><b>₹' + escapeBookingText(record.fare) + '</b></div>' +
             '</div>';
 
         confirmation.style.display = "block";
@@ -3214,6 +3624,7 @@ async function confirmBusBooking(){
         }
         await renderSeats();
         await renderMyBookings();
+        await loadDashboardNotifications();
 
         document.getElementById("digitalTicket").scrollIntoView({
             behavior:"smooth",
@@ -3234,6 +3645,8 @@ function renderDigitalTicket(ticket){
     document.getElementById("ticketBus").textContent = ticket.busName || ((buses.find(b => b.number === ticket.bus) || {}).name) || ticket.bus || "---";
     document.getElementById("ticketFrom").textContent = ticket.from || "---";
     document.getElementById("ticketTo").textContent = ticket.to || "---";
+    document.getElementById("ticketBoarding").textContent = ticket.boardingPoint || ticket.boarding_point || ticket.from || "---";
+    document.getElementById("ticketDropping").textContent = ticket.droppingPoint || ticket.dropping_point || ticket.to || "---";
     document.getElementById("ticketDate").textContent = ticket.date || "---";
     document.getElementById("ticketTime").textContent = ticket.time || "---";
     document.getElementById("ticketSeat").textContent = ticket.seat || "---";
@@ -3241,6 +3654,14 @@ function renderDigitalTicket(ticket){
     document.getElementById("ticketAge").textContent = ticket.age || "---";
     document.getElementById("ticketContact").textContent = ticket.contact || "---";
     document.getElementById("ticketFare").textContent = "₹" + (ticket.fare || 0);
+    const ticketStatus=document.getElementById("ticketStatus");
+    if(ticketStatus){
+        const cancelled=String(ticket.status||"Confirmed").toLowerCase()==="cancelled";
+        ticketStatus.textContent=cancelled?"✕ CANCELLED":"✓ CONFIRMED";
+        ticketStatus.classList.toggle("cancelled",cancelled);
+        const statusDetail=document.getElementById("ticketStatusDetail");
+        if(statusDetail) statusDetail.textContent=cancelled?"CANCELLED":"CONFIRMED";
+    }
     const qr = document.getElementById("ticketQr");
     document.getElementById("ticketTokenLabel").textContent = ticket.ticketToken ? "ID " + ticket.id + " • secure verification token" : "Ticket created before QR support; book again for a QR ticket.";
     if(qr){ qr.innerHTML=""; if(ticket.ticketToken && window.QRCode) new QRCode(qr,{text:location.origin+"/api/tickets/verify?token="+encodeURIComponent(ticket.ticketToken),width:100,height:100}); }
@@ -3308,7 +3729,7 @@ async function sendTicketAlert(channel,automatic=false){
     const body=`Mini RedBus ticket ${ticket.id}: ${ticket.from} to ${ticket.to}, ${ticket.date} ${ticket.time}, seat ${ticket.seat}, fare ₹${ticket.fare}. Current estimated arrival: ${eta==null?"open Track My Bus for live ETA":eta+" minutes"}.`;
     if(!automatic && !confirm(`Send this ticket alert by ${channel.toUpperCase()} to +91${phone}?`)) return;
     try{
-        const response=await fetch("/api/notifications/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({channel,to:"+91"+phone,body})});
+        const response=await fetch("/api/notifications/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({channel,to:"+91"+phone,body,booking_id:ticket.id})});
         const data=await response.json();
         if(response.ok && data.success){if(!automatic)alert("Ticket alert sent.");return;}
     }catch(e){}
@@ -3327,7 +3748,8 @@ async function startTicketScanner(){
         scannerStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});video.srcObject=scannerStream;video.style.display="block";await video.play();
         const detector=new BarcodeDetector({formats:["qr_code"]});
         const scan=async()=>{ if(!scannerStream)return; try{const codes=await detector.detect(video);if(codes.length){
-            const url=new URL(codes[0].rawValue),token=url.searchParams.get("token")||codes[0].rawValue;
+            let token=codes[0].rawValue;
+            try{token=new URL(token,location.origin).searchParams.get("token")||token;}catch(e){}
             await renderTicketVerification(token);
             stopTicketScanner();return;
         }}catch(e){} requestAnimationFrame(scan);}; scan();
@@ -3337,7 +3759,7 @@ function stopTicketScanner(){if(scannerStream){scannerStream.getTracks().forEach
 async function renderTicketVerification(token){
     const result=document.getElementById("ticketScanResult");
     try{const response=await fetch("/api/tickets/verify?token="+encodeURIComponent(token));const verification=await response.json();
-        result.innerHTML=verification.valid?`✅ <b>VALID</b> • ${verification.booking_id} • ${verification.passenger_name} • Seat ${verification.seat_number}<br>${verification.from_location} → ${verification.to_location} • ${verification.travel_date}`:`❌ ${verification.message||"Invalid ticket"}`;
+        result.textContent=verification.valid?`✅ VALID • ${verification.booking_id} • ${verification.passenger_name} • Seat ${verification.seat_number} · ${verification.from_location} → ${verification.to_location} · ${verification.travel_date}`:`❌ ${verification.message||"Invalid ticket"}`;
     }catch(e){result.textContent="Ticket verification service is unavailable.";}
 }
 function verifyManualTicket(){
@@ -3346,15 +3768,77 @@ function verifyManualTicket(){
     renderTicketVerification(value);
 }
 
+async function loadPassengerFeedback(){
+    try{
+        const response = await fetch("/api/feedback");
+        if(!response.ok) throw new Error("Could not load feedback");
+        const data = await response.json();
+        const summary = document.getElementById("feedbackSummary");
+        const list = document.getElementById("feedbackReviews");
+        if(summary) summary.textContent = data.count ? data.average + " / 5 average from " + data.count + " passenger review(s)" : "No passenger reviews yet.";
+        if(list) list.innerHTML = (data.reviews || []).map(function(item){
+            return '<article style="padding:12px 0;border-top:1px solid rgba(100,116,139,.18)"><b>' + escapeBookingText(item.username) + '</b> <span style="color:#f59e0b">' + "★".repeat(Math.max(0,Math.min(5,Number(item.rating)||0))) + '</span><small style="display:block;color:#64748b">Driver '+(Number(item.driver_rating)||0)+'/5 · Cleanliness '+(Number(item.cleanliness_rating)||0)+'/5</small><p style="margin:5px 0">' + escapeBookingText(item.review) + '</p></article>';
+        }).join("") || '<p style="color:#64748b">Reviews from completed trips will appear here.</p>';
+    }catch(error){ const summary=document.getElementById("feedbackSummary"); if(summary) summary.textContent="Passenger ratings are temporarily unavailable."; }
+}
+
+async function submitPassengerFeedback(){
+    const booking_id = document.getElementById("feedbackBooking").value;
+    const review = document.getElementById("feedbackReview").value.trim();
+    const rating = Number(document.getElementById("feedbackRating").value);
+    const driver_rating=Number(document.getElementById("driverRating").value);
+    const cleanliness_rating=Number(document.getElementById("cleanlinessRating").value);
+    if(!booking_id || !review){ alert("Select a completed booking and write a short review."); return; }
+    try{
+        const response = await fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({booking_id,rating,driver_rating,cleanliness_rating,review})});
+        const data = await response.json();
+        if(!response.ok){ alert(data.message || "Feedback could not be submitted."); return; }
+        document.getElementById("feedbackReview").value = "";
+        alert(data.message || "Feedback submitted.");
+        await loadPassengerFeedback();
+    }catch(error){ alert("Could not connect to the Flask server."); }
+}
+
+async function viewBookingTicket(bookingId){
+    try{
+        const response=await fetch("/api/bookings/"+encodeURIComponent(bookingId)+"/ticket",{credentials:"same-origin"});
+        const data=await response.json();
+        if(!response.ok||!data.success) throw new Error(data.message||"Ticket could not be loaded.");
+        const row=data.ticket;
+        const ticket={id:row.booking_id,bus:row.bus_number,busName:row.bus_name,from:row.from_location,to:row.to_location,
+            boardingPoint:row.boarding_point,droppingPoint:row.dropping_point,date:row.travel_date,time:row.travel_time,
+            seat:row.seat_number,seatNumbers:row.seat_numbers,passenger:row.passenger_name,age:row.passenger_age,contact:row.passenger_contact,
+            fare:row.fare,ticketToken:row.ticket_token,status:row.status};
+        renderDigitalTicket(ticket);
+        localStorage.setItem("latestBusTicket",JSON.stringify(ticket));
+        document.getElementById("digitalTicket").scrollIntoView({behavior:"smooth",block:"start"});
+    }catch(error){ alert(error.message||"Ticket could not be loaded. Check your MySQL connection."); }
+}
+
 async function renderMyBookings(){
     const el = document.getElementById("myBookings");
     if(!el) return;
 
     try{
-        const response = await fetch("/api/bookings?username=user");
+        const response = await fetch("/api/bookings");
         if(!response.ok) throw new Error("Unable to load bookings.");
 
-        const bookings = await response.json();
+        const rawBookings = await response.json();
+        const grouped = new Map();
+        rawBookings.forEach(row=>{
+            const key=row.booking_group_id||row.booking_id;
+            if(!grouped.has(key)) grouped.set(key,{...row,booking_id:key,booking_group_id:key,seat_numbers:[],fare:0});
+            const item=grouped.get(key);
+            item.seat_numbers.push(row.seat_number);
+            item.fare+=Number(row.fare)||0;
+            if(row.status!="Confirmed") item.status=row.status;
+        });
+        const bookings=Array.from(grouped.values());
+        const feedbackBooking = document.getElementById("feedbackBooking");
+        if(feedbackBooking){
+            const eligible = bookings.filter(b => b.status === "Confirmed" && String(b.travel_date || "") < new Date().toISOString().slice(0,10));
+            feedbackBooking.innerHTML = '<option value="">Select a completed booking</option>' + eligible.map(b => '<option value="' + escapeBookingText(b.booking_id) + '">' + escapeBookingText(b.bus_name || b.bus_number) + ' • ' + escapeBookingText(b.travel_date) + '</option>').join("");
+        }
 
         if(!bookings.length){
             el.innerHTML = '<div class="booking-empty">📋 No bookings yet. Your confirmed bookings will appear here.</div>';
@@ -3365,17 +3849,19 @@ async function renderMyBookings(){
             const statusClass = b.status === "Confirmed" ? "running" : "stopped";
 
             return '<div class="my-booking-row">' +
-                '<div class="booking-id">' + (b.booking_id || "---") +
-                    '<div style="font-weight:600;color:#64748b;margin-top:3px">Seat ' + (b.seat_number || "---") + '</div>' +
+                '<div class="booking-id">' + escapeBookingText(b.booking_id || "---") +
+                    '<div style="font-weight:600;color:#64748b;margin-top:3px">Seat' + (b.seat_numbers.length>1?'s ':' ') + escapeBookingText(b.seat_numbers.join(", ") || b.seat_number || "---") + '</div>' +
                 '</div>' +
-                '<div><b>🚌 ' + (b.bus_name || ((buses.find(bus => bus.number === b.bus_number) || {}).name) || "Bus") + '</b>' +
-                    '<div style="color:#64748b;margin-top:3px">' + (b.from_location || "---") + ' → ' + (b.to_location || "---") + ' • ' + (b.travel_date || "---") + '</div>' +
+                '<div><b>🚌 ' + escapeBookingText(b.bus_name || ((buses.find(bus => bus.number === b.bus_number) || {}).name) || "Bus") + '</b>' +
+                    '<div style="color:#64748b;margin-top:3px">' + escapeBookingText(b.from_location || "---") + ' → ' + escapeBookingText(b.to_location || "---") + ' • ' + escapeBookingText(b.travel_date || "---") + '</div>' +
+                    '<div style="color:#64748b;margin-top:3px;font-size:11px">Board: ' + escapeBookingText(b.boarding_point || b.from_location || "---") + ' · Drop: ' + escapeBookingText(b.dropping_point || b.to_location || "---") + '</div>' +
                 '</div>' +
-                '<div><b>₹' + (b.fare || 0) + '</b>' +
-                    '<div style="color:#64748b;margin-top:3px">' + (b.status || "Unknown") + '</div>' +
+                '<div><b>₹' + escapeBookingText(b.fare || 0) + '</b>' +
+                    '<div style="color:#64748b;margin-top:3px">' + escapeBookingText(b.status || "Unknown") + '</div>' +
+                    (b.status === "Cancelled" ? '<div style="color:#64748b;margin-top:3px;font-size:10px">' + escapeBookingText(b.refund_status || "No payment collected") + '</div>' : '') +
                 '</div>' +
-                '<button class="track-booking" onclick="trackBookedBus(\'' + (b.bus_number || "") + '\')">📍 Track</button>' +
-                '<button class="cancel-booking" onclick="cancelBooking(\'' + (b.booking_id || "") + '\')">Cancel</button>' +
+                '<div class="booking-row-actions"><button class="ticket-history-action" onclick="viewBookingTicket(\'' + escapeBookingText(b.booking_id || "") + '\')">🎫 Ticket</button><button class="track-booking" onclick="trackBookedBus(\'' + escapeBookingText(b.bus_number || "") + '\')">📍 Track</button>' +
+                (b.status === "Confirmed" ? '<button class="cancel-booking" onclick="cancelBooking(\'' + escapeBookingText(b.booking_id || "") + '\')">Cancel</button>' : '') + '</div>' +
             '</div>';
         }).join("");
 
@@ -3388,7 +3874,7 @@ async function renderMyBookings(){
 async function cancelBooking(id){
     if(!id) return;
 
-    if(!confirm("Cancel booking " + id + "?")) return;
+    if(!confirm("Cancel booking " + id + " and all seats in this booking group? MySQL will update the status. No refund applies because a payment gateway is not connected.")) return;
 
     try{
         const response = await fetch("/api/bookings/" + encodeURIComponent(id),{
@@ -3403,12 +3889,17 @@ async function cancelBooking(id){
         }
 
         await renderMyBookings();
+        await loadDashboardNotifications();
+        try{
+            const saved=localStorage.getItem("latestBusTicket");
+            if(saved){const ticket=JSON.parse(saved);if(ticket.id===id){ticket.status="Cancelled";localStorage.setItem("latestBusTicket",JSON.stringify(ticket));renderDigitalTicket(ticket);}}
+        }catch(error){}
 
         if(selectedBooking){
             await renderSeats();
         }
 
-        alert("Booking cancelled successfully.");
+        alert("Booking cancelled. " + (data.refund_status || "No payment gateway is connected, so no refund is applicable."));
 
     }catch(error){
         console.error("Cancel booking error:",error);
@@ -3417,7 +3908,7 @@ async function cancelBooking(id){
 }
 
 async function clearAllBookings(){
-    alert("Use the Cancel button for individual bookings. SQLite bookings are kept safely in the database.");
+    alert("Use the Cancel button for individual bookings. MySQL bookings are kept safely in the database.");
 }
 
 function trackBookedBus(busNumber){
@@ -3506,7 +3997,9 @@ body:JSON.stringify({
 distance:bus.distance,
 traffic:bus.traffic,
 weather:bus.weather,
-previous_time:bus.previous_time
+previous_time:bus.previous_time,
+bus_number:bus.number,
+record_history:true
 
 })
 
@@ -3618,7 +4111,9 @@ body:JSON.stringify({
 distance:bus.distance,
 traffic:bus.traffic,
 weather:bus.weather,
-previous_time:bus.previous_time
+previous_time:bus.previous_time,
+bus_number:bus.number,
+record_history:true
 
 })
 
@@ -3629,21 +4124,20 @@ await response.json();
 
 if(data.success){
 
-result.innerHTML =
-
-"🚌 <b>" + bus.name + "</b><br><br>" +
-
-"📍 Current Location: " +
-bus.location +
-"<br>" +
-
-"🤖 AI Predicted Arrival: <b>" +
-data.predicted_time +
-" minutes</b><br>" +
-
-"📊 Current Status: <b>" +
-bus.status +
-"</b>";
+const delayMinutes = Number(data.delay_minutes || 0);
+const delayText = delayMinutes > 5
+    ? "Potential delay: " + delayMinutes.toFixed(0) + " min later than the usual estimate."
+    : (delayMinutes < -5
+        ? Math.abs(delayMinutes).toFixed(0) + " min earlier than the usual estimate."
+        : "Within the usual travel-time range.");
+result.innerHTML = "🚌 <b>" + bus.name + "</b><br><br>" +
+    "📍 Current Location: " + bus.location + "<br>" +
+    "🤖 Estimated travel time: <b>" + Number(data.predicted_time).toFixed(0) + " minutes</b><br>" +
+    "🕐 Estimated arrival: <b>" + (data.estimated_arrival || "Unavailable") + "</b><br>" +
+    "⚠️ Delay estimate: <b>" + delayText + "</b><br>" +
+    "📊 Current Status: <b>" + bus.status + "</b>";
+const resultNote = document.querySelector("#predictionResultCard .result-note");
+if(resultNote) resultNote.textContent = delayText + " Compared with the previous travel-time estimate.";
 
             addPredictionHistory(
                 bus.number,
@@ -3804,7 +4298,8 @@ async function getChatbotETA(bus){
                 distance:bus.distance,
                 traffic:bus.traffic,
                 weather:bus.weather,
-                previous_time:bus.previous_time
+                previous_time:bus.previous_time,
+                bus_number:bus.number
             })
         });
 
@@ -3990,19 +4485,43 @@ async function getBotResponse(message){
         return `📍 Please tell me the bus name or city.<br><br>Example: <b>"Where is Chennai Express?"</b>`;
     }
 
-    /* ROUTE */
+    /* ROUTE: combine the demo services with operator routes saved in MySQL. */
     if(text.includes("route") || text.includes("routes") || text.includes("go to") || text.includes("travels to")){
-        const bus = mentionedBus || lastBus;
-
+        const cityPairRoutes = bookingRoutes.filter(route => text.includes(route.from.toLowerCase()) && text.includes(route.to.toLowerCase()));
+        const bus = cityPairRoutes.length ? null : (mentionedBus || lastBus);
+        let configuredRoutes = [];
+        try {
+            const response = await fetch("/api/routes", {headers:{Accept:"application/json"}});
+            if(response.ok) configuredRoutes = await response.json();
+        } catch(error) { configuredRoutes = []; }
+        const escapeReply = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"})[ch]);
+        let matchingRoutes = [];
         if(bus){
-            return `
-                🗺️ <b>${bus.name}</b><br><br>
-                📍 Current listed location: <b>${bus.location}</b>.<br><br>
-                The current project data does not contain the complete stop-by-stop route. Please check the <b>Live Map</b> for its location.
-            `;
+            matchingRoutes = configuredRoutes.filter(route => String(route.bus_number).toUpperCase() === bus.number);
+            if(!matchingRoutes.length){
+                matchingRoutes = bookingRoutes.filter(route => route.bus === bus.number).map(route => ({
+                    from_location:route.from, to_location:route.to, stops:"", boarding_time:route.time, base_fare:route.fare
+                }));
+            }
+        }else{
+            matchingRoutes = configuredRoutes.filter(route => cityPairRoutes.some(sample =>
+                String(route.from_location).toLowerCase() === sample.from.toLowerCase() &&
+                String(route.to_location).toLowerCase() === sample.to.toLowerCase()
+            ));
+            if(!matchingRoutes.length) matchingRoutes = cityPairRoutes;
         }
-
-        return `🗺️ We have <b>90 buses</b> from the available buses.<br><br>Tell me a bus name or city and I'll show the available information.`;
+        if(matchingRoutes.length){
+            const heading = bus ? `🗺️ <b>${escapeReply(bus.name)} · ${escapeReply(bus.number)}</b><br>` : "🗺️ <b>Matching bus routes</b><br>";
+            const rows = matchingRoutes.slice(0,6).map(route => {
+                const stops = String(route.stops || "").split(",").map(stop => stop.trim()).filter(Boolean);
+                const routeText = `${escapeReply(route.from_location || route.from)} → ${escapeReply(route.to_location || route.to)}`;
+                return `🚌 ${routeText}${stops.length ? `<br>Stops: ${stops.map(escapeReply).join(" → ")}` : ""}<br>🕐 Boarding: ${escapeReply(route.boarding_time || route.time || "Not set")}${route.base_fare != null || route.fare != null ? ` · Fare ₹${Number(route.base_fare || route.fare).toFixed(0)}` : ""}`;
+            }).join("<br><br>");
+            return `${heading}<br>${rows}`;
+        }
+        return bus
+            ? `🗺️ No saved route is configured for <b>${escapeReply(bus.name)}</b> yet. Ask about a route by bus number or use the operator route setup.`
+            : "🗺️ Tell me a bus number or a city pair, for example: <b>route B002</b> or <b>Chennai to Madurai route</b>.";
     }
 
     /* DELAY */
@@ -4248,7 +4767,8 @@ async function getDashboardBusETA(bus){
                 distance:bus.distance,
                 traffic:bus.traffic,
                 weather:bus.weather,
-                previous_time:bus.previous_time
+                previous_time:bus.previous_time,
+                bus_number:bus.number
             })
         });
 
@@ -4324,33 +4844,103 @@ function filterDashboardBuses(query){
 }
 
 
-function updateReportChart(){
-    const running=buses.filter(b=>b.status==="Running").length;
-    const stopped=buses.filter(b=>b.status==="Stopped").length;
-    const history=JSON.parse(localStorage.getItem("predictionHistory"))||[];
-    const predictions=Math.max(285,history.length);
-    const max=Math.max(predictions,25);
+async function updateReportChart(){
+    let stats;
+    try{
+        const response=await fetch("/api/dashboard-stats",{credentials:"same-origin"});
+        stats=await response.json();
+        if(!response.ok||!stats.success) throw new Error("Dashboard statistics are unavailable.");
+    }catch(error){return;}
+    const running=Number(stats.active_buses)||0;
+    const stopped=Math.max(0,(Number(stats.total_fleet)||0)-running);
+    const predictions=Number(stats.ai_predictions)||0;
+    const max=Math.max(running,stopped,predictions,1);
     const values=[running,stopped,predictions];
     const bars=["barRunning","barStopped","barPredictions"];
     const labels=["chartRunningValue","chartStoppedValue","chartPredictionValue"];
     values.forEach(function(value,i){const bar=document.getElementById(bars[i]);const label=document.getElementById(labels[i]);if(bar)bar.style.height=Math.max(8,(value/max)*100)+"%";if(label)label.innerText=value;});
-    const total=buses.length||1;
+    const total=Number(stats.total_fleet)||1;
     const util=Math.round((running/total)*100);
     const stop=Math.round((stopped/total)*100);
     const uv=document.getElementById("fleetUtilValue"),ub=document.getElementById("fleetUtilBar"),sv=document.getElementById("fleetStopValue"),sb=document.getElementById("fleetStopBar");
     if(uv)uv.innerText=util+"%"; if(ub)ub.style.width=util+"%"; if(sv)sv.innerText=stop+"%"; if(sb)sb.style.width=stop+"%";
     renderProfessionalHistory();
+    loadAnalyticsCharts();
+}
+
+const analyticsChartInstances = {};
+function setAnalyticsChartNote(id,message,isError){
+    const canvas=document.getElementById(id);
+    if(!canvas) return;
+    let note=canvas.parentElement.querySelector(".analytics-chart-note");
+    if(!note){note=document.createElement("p");note.className="analytics-chart-note";canvas.parentElement.appendChild(note);}
+    note.textContent=message;
+    note.style.color=isError?"#b91c1c":"#64748b";
+}
+async function loadAnalyticsCharts(){
+    const canvasIds = ["bookingTrendChart","routePopularityChart","dailyRevenueChart"];
+    if(!window.Chart){
+        canvasIds.forEach(id=>setAnalyticsChartNote(id,"Chart.js could not load. Check your internet connection and refresh.",false));
+        return;
+    }
+    try{
+        const response = await fetch("/api/analytics",{headers:{Accept:"application/json"}});
+        if(!response.ok) throw new Error("Analytics data could not be loaded.");
+        const report = await response.json();
+        const reportBookings=document.getElementById("reportBookingCount");
+        const reportPredictions=document.getElementById("predictionCount");
+        const reportDelays=document.getElementById("reportDelayCount");
+        if(reportBookings) reportBookings.textContent=Number(report.bookings||0).toLocaleString("en-IN");
+        if(reportPredictions) reportPredictions.textContent=Number(report.predictions||0).toLocaleString("en-IN");
+        if(reportDelays) reportDelays.textContent=Number(report.delayed_predictions||0).toLocaleString("en-IN");
+        const draw = (id,type,labels,values,label,color,options={})=>{
+            const canvas=document.getElementById(id);
+            if(!canvas) return;
+            const oldNote=canvas.parentElement.querySelector(".analytics-chart-note");
+            if(oldNote) oldNote.remove();
+            if(analyticsChartInstances[id]) analyticsChartInstances[id].destroy();
+            const empty=!labels.length;
+            analyticsChartInstances[id]=new Chart(canvas,{
+                type,
+                data:{labels:empty?["No booking data"]:labels,datasets:[{
+                    label,data:empty?[0]:values,
+                    backgroundColor:type==="line"?"rgba(216,78,85,.14)":color,
+                    borderColor:color,borderWidth:2,borderRadius:type==="bar"?6:0,
+                    fill:type==="line",tension:.32,pointRadius:type==="line"?3:0
+                }]},
+                options:{responsive:true,maintainAspectRatio:false,animation:{duration:350},
+                    plugins:{legend:{display:false},tooltip:{callbacks:{label:context=>label+": "+(options.currency?"₹":"")+Number(context.parsed[options.horizontal?"x":"y"]||0).toLocaleString("en-IN")}}},
+                    indexAxis:options.horizontal?"y":"x",
+                    scales:{x:{beginAtZero:true,grid:{display:false},ticks:{maxRotation:0}},y:{beginAtZero:true,grid:{color:"#eef0f3"},ticks:{callback:value=>options.currency?"₹"+Number(value).toLocaleString("en-IN"):value}}}}
+            });
+        };
+        const trend=report.booking_trend||[];
+        draw("bookingTrendChart","bar",trend.map(row=>row.day),trend.map(row=>Number(row.bookings)),"Bookings","#d84e55");
+        const routes=report.route_popularity||[];
+        draw("routePopularityChart","bar",routes.map(row=>row.route),routes.map(row=>Number(row.bookings)),"Confirmed bookings","#4f46e5",{horizontal:true});
+        const revenue=report.daily_revenue||[];
+        draw("dailyRevenueChart","line",revenue.map(row=>row.day),revenue.map(row=>Number(row.revenue)),"Revenue","#059669",{currency:true});
+    }catch(error){
+        canvasIds.forEach(id=>setAnalyticsChartNote(id,"Could not load booking analytics. Check the Flask and database connection.",true));
+    }
+    try{
+        const response=await fetch("/api/model/metrics");
+        const data=await response.json();
+        const metric=document.getElementById("modelValidationMetrics");
+        if(metric&&data.success){const m=data.metrics;metric.innerHTML='<b>Holdout · '+m.test_samples+' of '+m.samples+' records</b><br>MAE '+m.mae_minutes+' min · RMSE '+m.rmse_minutes+' min · R² '+m.r2+'<br><small>Validates historical travel-time estimates; actual-arrival labels are not in the dataset.</small>';}
+    }catch(error){const metric=document.getElementById("modelValidationMetrics");if(metric)metric.textContent="Model validation metrics are unavailable.";}
 }
 
 
-function renderDashboardActivity(){
+function renderDashboardActivity(stats){
     const el=document.getElementById("dashboardActivityList");
     if(!el) return;
+    stats=stats||{};
     const items=[
-        {icon:"🟢",title:"Fleet monitoring active",sub:"22 buses currently running",time:"NOW"},
-        {icon:"🗺️",title:"Live map synchronized",sub:"90 buses available for tracking",time:"LIVE"},
-        {icon:"🤖",title:"AI prediction engine ready",sub:"Arrival model available",time:"READY"},
-        {icon:"💬",title:"AI Assistant online",sub:"Location, ETA and status support",time:"ONLINE"}
+        {icon:"🟢",title:"Fleet monitoring active",sub:(Number(stats.active_buses)||0)+" active driver check-ins",time:"LIVE"},
+        {icon:"🗺️",title:"Tamil Nadu map ready",sub:"Simulated buses animate along route corridors",time:"LIVE"},
+        {icon:"🤖",title:"AI prediction engine ready",sub:(Number(stats.ai_predictions)||0)+" prediction records in MySQL",time:"READY"},
+        {icon:"💬",title:"AI Assistant online",sub:(Number(stats.registered_users)||0)+" registered accounts",time:"ONLINE"}
     ];
     el.innerHTML=items.map(x=>`<div class="activity-row"><div class="activity-icon">${x.icon}</div><div><div class="activity-title">${x.title}</div><div class="activity-sub">${x.sub}</div></div><div class="activity-time">${x.time}</div></div>`).join("");
 }
@@ -4368,336 +4958,50 @@ function renderProfessionalHistory(){
 }
 
 function initProfessionalDashboard(){
-    const running = buses.filter(b => b.status === "Running").length;
-    const stopped = buses.filter(b => b.status === "Stopped").length;
-    animateNumber("totalBusCount",buses.length,600);
-    animateNumber("runningCount",running,700);
-    animateNumber("predictionCardCount",285,800);
-    animateNumber("activeUsersCount",18,600);
+    loadDashboardStats();
     renderDashboardBusStatus(buses);
-    renderDashboardActivity();
     renderProfessionalHistory();
     updateReportChart();
 }
 
-/* ======================================================
-   ENHANCED LEAFLET LIVE MAP
-====================================================== */
+async function loadDashboardStats(){
+    const statIds=["totalBusCount","runningCount","predictionCardCount","activeUsersCount"];
+    try{
+        const response=await fetch("/api/dashboard-stats",{headers:{Accept:"application/json"},credentials:"same-origin"});
+        const data=await response.json();
+        if(!response.ok||!data.success) throw new Error(data.message||"Dashboard statistics are unavailable.");
+        animateNumber("totalBusCount",Number(data.total_fleet)||0,700);
+        animateNumber("runningCount",Number(data.active_buses)||0,750);
+        animateNumber("predictionCardCount",Number(data.ai_predictions)||0,850);
+        animateNumber("activeUsersCount",Number(data.registered_users)||0,700);
+        renderDashboardActivity(data);
+    }catch(error){
+        statIds.forEach(function(id){const el=document.getElementById(id);if(el)el.textContent="—";});
+        const activity=document.getElementById("dashboardActivityList");
+        if(activity) activity.innerHTML='<div class="activity-row"><div class="activity-icon">⚠️</div><div><div class="activity-title">Dashboard metrics unavailable</div><div class="activity-sub">Check the MySQL connection and reload.</div></div></div>';
+    }finally{
+        const loader=document.getElementById("dashboardLoading");
+        if(loader) window.setTimeout(function(){loader.classList.remove("is-visible");},220);
+    }
+}
 
-let map = L.map("map", { zoomControl:true }).setView([11.1271,78.6569],7);
+function askDashboardAssistant(question){
+    showSection("chatbotSection",document.querySelectorAll(".nav-link")[5]);
+    window.setTimeout(function(){quickQuestion(question);},80);
+}
 
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
-    maxZoom:19,
-    attribution:"&copy; OpenStreetMap contributors"
-}).addTo(map);
-
-const mapMarkers = {};
-const mapRoutes = {};
+/* Shared ETA cache used by booking and assistant UI; the route map never claims this is GPS. */
 const mapEtaCache = {};
-const mapBasePositions = {};
-let selectedMapBus = null;
-let mapRefreshTimer = null;
-
-buses.forEach(function(bus,index){
-    mapBasePositions[bus.number] = {lat:bus.lat,lng:bus.lng};
-});
-
-function getMapETA(bus){
-    if(bus.status === "Stopped") return Promise.resolve(null);
-    if(mapEtaCache[bus.number] !== undefined) return Promise.resolve(mapEtaCache[bus.number]);
-
-    return fetch("/predict",{
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({
-            distance:bus.distance,
-            traffic:bus.traffic,
-            weather:bus.weather,
-            previous_time:bus.previous_time
-        })
-    }).then(function(response){
-        if(!response.ok) throw new Error("Prediction server error");
-        return response.json();
-    }).then(function(data){
-        const eta = data.success ? data.predicted_time : bus.previous_time;
-        mapEtaCache[bus.number] = eta;
-        return eta;
-    }).catch(function(){
-        mapEtaCache[bus.number] = bus.previous_time;
-        return bus.previous_time;
-    });
-}
-
-function markerIcon(bus){
-    const statusClass = bus.status === "Running" ? "marker-running" : "marker-stopped";
-    return L.divIcon({
-        className:"map-marker-wrap",
-        html:'<div class="custom-bus-marker '+statusClass+'"><span class="marker-bus">🚌</span></div>',
-        iconSize:[42,42],
-        iconAnchor:[21,42],
-        popupAnchor:[0,-38]
-    });
-}
-
-function routePoints(bus, index){
-    const p = mapBasePositions[bus.number];
-    const d = 0.10 + (index % 4) * 0.025;
-    const direction = index % 2 === 0 ? 1 : -1;
-    return [
-        [p.lat - d * .55, p.lng - d * direction],
-        [p.lat - d * .15, p.lng - d * .25 * direction],
-        [p.lat, p.lng],
-        [p.lat + d * .45, p.lng + d * .8 * direction]
-    ];
-}
-
-function drawBusRoute(bus,index){
-    if(mapRoutes[bus.number]) map.removeLayer(mapRoutes[bus.number]);
-    const className = bus.status === "Running" ? "route-line-running" : "route-line-stopped";
-    mapRoutes[bus.number] = L.polyline(routePoints(bus,index),{
-        color: bus.status === "Running" ? "#2563eb" : "#94a3b8",
-        weight:4,
-        opacity: bus.status === "Running" ? .72 : .42,
-        className:className
-    }).addTo(map);
-}
-
-function popupHtml(bus,eta){
-    const statusClass = bus.status === "Running" ? "#15803d" : "#b91c1c";
-    return '<div class="map-popup-title">🚌 '+bus.name+'</div>'+
-           '<div>📍 <b>'+bus.location+'</b></div>'+
-           '<div class="map-popup-status" style="color:'+statusClass+'">● '+bus.status+'</div>'+
-           '<div class="map-popup-eta">⏱️ ETA: '+(eta === null ? 'Stopped' : eta+' min')+'</div>'+
-           '<div style="margin-top:5px;color:#64748b">🚦 Traffic: Level '+bus.traffic+'</div>';
-}
-
-function selectMapBus(bus){
-    selectedMapBus = bus.number;
-    map.setView([bus.lat,bus.lng], Math.max(map.getZoom(),9), {animate:true});
-    renderMapDetail(bus);
-    if(mapMarkers[bus.number]) mapMarkers[bus.number].openPopup();
-}
-
-function renderMapDetail(bus){
-    const card = document.getElementById("mapDetailCard");
-    if(!card) return;
-    const statusClass = bus.status === "Running" ? "detail-running" : "detail-stopped";
-    const eta = bus.status === "Stopped" ? null : (mapEtaCache[bus.number] || "Loading...");
-    card.innerHTML = '<div class="bus-detail-head">'+
-        '<div class="bus-detail-id"><div class="detail-bus-icon">🚌</div><div><div class="detail-bus-id">'+bus.name+'</div><div class="detail-route">🚌 Smart Bus</div></div></div>'+
-        '<span class="detail-status '+statusClass+'">● '+bus.status+'</span></div>'+
-        '<div class="detail-grid">'+
-        '<div class="detail-item"><small>📍 Current Location</small><b>'+bus.location+'</b></div>'+ 
-        '<div class="detail-item"><small>📏 Distance</small><b>'+bus.distance+' km</b></div>'+ 
-        '<div class="detail-item"><small>🚦 Traffic</small><b>Level '+bus.traffic+'</b></div>'+ 
-        '<div class="detail-item"><small>🌤️ Weather</small><b>Level '+bus.weather+'</b></div>'+ 
-        '</div>'+ 
-        '<div class="detail-eta"><small>AI PREDICTED ARRIVAL</small><b>'+ (eta === null ? '—' : (eta === 'Loading...' ? '⏳ Loading...' : '⏱️ '+eta+' min')) +'</b></div>'+
-        '<button class="map-reset-btn" style="width:100%;margin-top:10px" onclick="focusSelectedBus()">📍 Focus Bus</button>';
-
-    if(bus.status === "Running" && !mapEtaCache[bus.number]){
-        getMapETA(bus).then(function(value){
-            if(selectedMapBus === bus.number) renderMapDetail(bus);
-            if(mapMarkers[bus.number]) mapMarkers[bus.number].setPopupContent(popupHtml(bus,value));
-        });
-    }
-}
-
-function focusSelectedBus(){
-    if(selectedMapBus && mapMarkers[selectedMapBus]){
-        const bus = buses.find(function(b){return b.number === selectedMapBus;});
-        if(bus) selectMapBus(bus);
-    }
-}
-
-function createMapBus(bus,index){
-    const marker = L.marker([bus.lat,bus.lng],{icon:markerIcon(bus),title:bus.name}).addTo(map);
-    mapMarkers[bus.number] = marker;
-    drawBusRoute(bus,index);
-    marker.bindPopup(popupHtml(bus,bus.status === "Stopped" ? null : (mapEtaCache[bus.number] || "Loading...")));
-    marker.on("click",function(){ selectMapBus(bus); });
-    if(bus.status === "Running"){
-        getMapETA(bus).then(function(eta){
-            marker.setPopupContent(popupHtml(bus,eta));
-            if(selectedMapBus === bus.number) renderMapDetail(bus);
-        });
-    }
-}
-
-buses.forEach(function(bus,index){ createMapBus(bus,index); });
-
-/* Start smooth movement after all markers/routes are created */
-animateBuses();
-
-function updateMapCounts(){
-    const running = buses.filter(function(b){return b.status === "Running";}).length;
-    const stopped = buses.filter(function(b){return b.status === "Stopped";}).length;
-    const rc = document.getElementById("mapRunningCount");
-    const sc = document.getElementById("mapStoppedCount");
-    if(rc) rc.innerText = running;
-    if(sc) sc.innerText = stopped;
-    const r = document.getElementById("runningCount");
-    const rr = document.getElementById("reportRunning");
-    const rs = document.getElementById("reportStopped");
-    if(r) r.innerText = running;
-    if(rr) rr.innerText = running;
-    if(rs) rs.innerText = stopped;
-}
-
-function renderMapBusList(list){
-    const container = document.getElementById("busStatusList");
-    const count = document.getElementById("mapBusListCount");
-    if(!container) return;
-    const items = Array.isArray(list) ? list : buses;
-    if(count) count.innerText = items.length + (items.length === 1 ? " Bus" : " Buses");
-    if(!items.length){
-        container.innerHTML = '<div class="live-empty">🔎 No buses found.</div>';
-        return;
-    }
-    container.innerHTML = items.map(function(bus){
-        const eta = bus.status === "Stopped" ? "—" : (mapEtaCache[bus.number] ? "⏱️ "+mapEtaCache[bus.number]+" min" : "⏳ Loading");
-        const statusClass = bus.status === "Running" ? "status-running" : "status-stopped";
-        return '<div class="map-bus-item" onclick="selectMapBusByNumber(\''+bus.number+'\')">'+
-            '<div class="map-bus-icon">🚌</div>'+ 
-            '<div><div class="map-bus-name">'+bus.name+'</div><div class="map-bus-location">📍 '+bus.location+'</div></div>'+ 
-            '<div class="map-bus-right"><span class="map-bus-status '+statusClass+'">● '+bus.status+'</span><span class="map-bus-eta">'+eta+'</span></div>'+
-            '</div>';
-    }).join("");
-}
-
-function selectMapBusByNumber(number){
-    const bus = buses.find(function(b){return b.number === number;});
-    if(bus) selectMapBus(bus);
-}
-
-function filterMapBuses(query){
-    const q = (query || "").toLowerCase().trim();
-    const filtered = q ? buses.filter(function(bus){
-        return bus.number.toLowerCase().includes(q) || bus.name.toLowerCase().includes(q) || bus.location.toLowerCase().includes(q);
-    }) : buses;
-    buses.forEach(function(bus){
-        const visible = filtered.some(function(item){return item.number === bus.number;});
-        if(mapMarkers[bus.number]){
-            if(visible && !map.hasLayer(mapMarkers[bus.number])) mapMarkers[bus.number].addTo(map);
-            if(!visible && map.hasLayer(mapMarkers[bus.number])) map.removeLayer(mapMarkers[bus.number]);
-        }
-        if(mapRoutes[bus.number]){
-            if(visible && !map.hasLayer(mapRoutes[bus.number])) mapRoutes[bus.number].addTo(map);
-            if(!visible && map.hasLayer(mapRoutes[bus.number])) map.removeLayer(mapRoutes[bus.number]);
-        }
-    });
-    renderMapBusList(filtered);
-}
-
-function resetMapView(){
-    const input = document.getElementById("mapBusSearch");
-    if(input) input.value = "";
-    buses.forEach(function(bus){
-        if(mapMarkers[bus.number] && !map.hasLayer(mapMarkers[bus.number])) mapMarkers[bus.number].addTo(map);
-        if(mapRoutes[bus.number] && !map.hasLayer(mapRoutes[bus.number])) mapRoutes[bus.number].addTo(map);
-    });
-    map.setView([11.1271,78.6569],7,{animate:true});
-    renderMapBusList(buses);
-}
-
-/* ======================================================
-   SMOOTH LIVE BUS MOVEMENT
-====================================================== */
-
-const busMovementState = {};
-let smoothAnimationFrame = null;
-
-buses.forEach(function(bus,index){
-    if(bus.status !== "Running") return;
-    const points = routePoints(bus,index);
-    busMovementState[bus.number] = {
-        points: points,
-        segment: 2,
-        progress: 0.02
-    };
-});
-
-function interpolatePoint(start,end,progress){
-    return [
-        start[0] + (end[0] - start[0]) * progress,
-        start[1] + (end[1] - start[1]) * progress
-    ];
-}
-
-function animateBuses(){
-    buses.forEach(function(bus,index){
-        if(bus.status !== "Running") return;
-        const state = busMovementState[bus.number];
-        if(!state) return;
-
-        const points = state.points;
-        const start = points[state.segment - 1];
-        const end = points[state.segment];
-        if(!start || !end) return;
-
-        state.progress += 0.0009;
-        if(state.progress >= 1){
-            state.progress = 0;
-            state.segment++;
-            if(state.segment >= points.length) state.segment = 1;
-        }
-
-        const position = interpolatePoint(start,end,state.progress);
-        bus.lat = position[0];
-        bus.lng = position[1];
-
-        if(mapMarkers[bus.number]){
-            mapMarkers[bus.number].setLatLng([bus.lat,bus.lng]);
-            mapMarkers[bus.number].setPopupContent(popupHtml(bus,mapEtaCache[bus.number] || "Loading..."));
-        }
-
-        if(selectedMapBus === bus.number){
-            renderMapDetail(bus);
-        }
-    });
-    smoothAnimationFrame = requestAnimationFrame(animateBuses);
-}
-
-function simulateMapRefresh(){
-    /* Periodic refresh keeps ETA, popup and list data fresh without moving
-       the marker in jumps. Marker movement is handled by requestAnimationFrame. */
-    buses.forEach(function(bus){
-        if(bus.status === "Running" && mapMarkers[bus.number]){
-            mapMarkers[bus.number].setPopupContent(popupHtml(bus,mapEtaCache[bus.number] || "Loading..."));
-        }
-    });
-    if(selectedMapBus){
-        const selected = buses.find(function(b){return b.number === selectedMapBus;});
-        if(selected) renderMapDetail(selected);
-    }
-    const currentSearch = (document.getElementById("mapBusSearch") || {value:""}).value || "";
-    if(currentSearch.trim()) filterMapBuses(currentSearch);
-    else renderMapBusList(buses);
-}
-
-function startMapAutoRefresh(){
-    if(mapRefreshTimer) clearInterval(mapRefreshTimer);
-    mapRefreshTimer = setInterval(function(){
-        buses.forEach(function(bus){
-            if(bus.status !== "Running") return;
-            if(mapEtaCache[bus.number] !== undefined){
-                mapEtaCache[bus.number] = Math.max(1,Number(mapEtaCache[bus.number]) - 0.2);
-                mapEtaCache[bus.number] = Number(mapEtaCache[bus.number].toFixed(1));
-            }
-        });
-        simulateMapRefresh();
-    },10000);
-}
-
-updateMapCounts();
-renderMapBusList(buses);
-startMapAutoRefresh();
-
 </script>
+
+<script src="/public-config.js"></script>
+<script src="/static/js/map-tracker.js"></script>
+<script src="/static/js/festival-theme.js"></script>
 
 <script>
 /* Mini RedBus booking entry point: default user view opens the booking experience. */
 document.addEventListener("DOMContentLoaded", function(){
+    initializeAppearance();
     const travelDate = document.getElementById("bookingDate");
     if(travelDate){
         const now = new Date();
@@ -4705,6 +5009,7 @@ document.addEventListener("DOMContentLoaded", function(){
         travelDate.min = localDate;
         if(!travelDate.value) travelDate.value = localDate;
     }
+    restoreSession();
 });
 </script>
 </body>

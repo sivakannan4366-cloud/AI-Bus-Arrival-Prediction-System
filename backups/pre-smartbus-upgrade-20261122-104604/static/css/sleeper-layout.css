@@ -1,0 +1,37 @@
+/* RedBus-inspired double-deck sleeper berth map */
+.redbus-seat-panel{min-width:0;background:#f4f5f6!important;border-color:#e1e3e6!important;padding:22px!important}
+.redbus-seat-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.redbus-seat-title h3{margin:0 0 4px!important}.coach-label{font-size:9px;font-weight:900;letter-spacing:1px;color:#d83b48;border:1px solid #f0b9bd;background:#fff7f7;border-radius:99px;padding:7px 10px;white-space:nowrap}
+.deck-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.deck-panel{min-width:0;max-height:650px;overflow-y:auto;padding:12px 10px 14px;border:1px solid #d9dde0;border-radius:20px;background:#fff;box-shadow:0 3px 10px rgba(15,23,42,.045)}
+.deck-panel-head{display:flex;align-items:center;justify-content:space-between;margin:0 4px 10px;color:#334155;font-size:13px;font-weight:900}
+.deck-price-note{font-size:9px;font-weight:700;color:#748094}
+.bus-cabin{position:relative;overflow:hidden;padding:17px 10px 14px;border:2px solid #4eaa73;border-radius:58px 58px 30px 30px / 40px 40px 24px 24px;background:#f8faf9}
+.bus-cabin:before{content:"";position:absolute;z-index:0;inset:11px 8px 8px;border:1px solid #e3e9e4;border-radius:50px 50px 25px 25px / 35px 35px 20px 20px;pointer-events:none}
+.cabin-front,.berth-layout{position:relative;z-index:1}
+.cabin-front{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;margin:1px 5px 13px;color:#536174;font-size:10px;font-weight:800}
+.cabin-front .toilet{text-align:left}.cabin-front .front-label{text-align:center;color:#86909b;font-size:8px;letter-spacing:.8px}.cabin-front .steering{text-align:right;font-size:17px}
+.berth-layout{display:grid;grid-template-columns:minmax(66px,.78fr) minmax(0,1.35fr);gap:8px;align-items:stretch}
+.main-berth{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.right-berths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(66px,auto);gap:7px;align-content:start}
+.berth{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-width:0;min-height:66px;padding:6px 3px 5px;border:1.5px solid #54ae75;border-radius:10px;background:#fbfffc;color:#334155;box-shadow:inset 0 -4px 0 #d8f2df;cursor:pointer;transition:transform .13s ease,box-shadow .13s ease,border-color .13s ease}
+.berth:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 12px rgba(34,128,75,.13),inset 0 -4px 0 #d8f2df}
+.berth-icon{font-size:16px;line-height:1}.berth-number{font-size:9px;line-height:1.2;font-weight:900}.berth-price{font-size:9px;line-height:1.2;font-weight:800;color:#536174;white-space:nowrap}
+.berth.large-berth{min-height:100%;border-radius:13px}.berth.large-berth .berth-icon{font-size:22px}.berth.large-berth .berth-number{font-size:10px}.berth.ladies{border-color:#e184b7;background:#fff8fc;box-shadow:inset 0 -4px 0 #f9ddec}.berth.ladies .berth-price{color:#9d4779}
+.berth.selected,.berth.selected:hover{border-color:#2877e8;background:#dcecff;color:#1557b0;box-shadow:inset 0 -4px 0 #a9ccfb,0 0 0 2px rgba(40,119,232,.12);transform:none}
+.berth.sold,.berth.reserved{border-color:#c6cbd1;background:#e5e7eb;color:#808894;box-shadow:inset 0 -4px 0 #d4d7db;cursor:not-allowed}.berth.sold .berth-price,.berth.reserved .berth-price{color:#858b94}.berth.sold .berth-icon,.berth.reserved .berth-icon{opacity:.55}
+.berth-legend{justify-content:flex-start;margin:15px 4px 0}.berth-available-dot{background:#fbfffc;border:1px solid #54ae75;box-shadow:inset 0 -3px #d8f2df}.ladies-dot{background:#fff8fc;border:1px solid #e184b7}
+.standard-seat-panel{max-width:520px;width:100%;margin:0 auto}.standard-seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:10px}.berth.standard-seat{min-height:76px}
+.fare-box{transition:background .2s ease}.deck-tabs,.deck-caption{display:none!important}
+@media(max-width:1080px){.seat-layout{grid-template-columns:1fr!important}.passenger-panel{max-width:none}.deck-pair{gap:12px}}
+@media(max-width:760px){.deck-pair{grid-template-columns:1fr}.deck-panel{max-width:520px;width:100%;margin:0 auto}.bus-cabin{min-height:420px}.right-berths{grid-auto-rows:minmax(66px,auto)}.berth-layout{grid-template-columns:minmax(82px,.8fr) minmax(0,1.4fr)}.berth{min-height:68px}.redbus-seat-panel{padding:16px!important}}
+@media(max-width:420px){.redbus-seat-title{align-items:flex-start;flex-direction:column}.coach-label{align-self:flex-start}.deck-panel{padding:11px 8px}.berth-layout{grid-template-columns:minmax(68px,.75fr) minmax(0,1.4fr);gap:6px}.right-berths{gap:6px;grid-auto-rows:minmax(62px,auto)}.berth{min-height:62px}.berth-price{font-size:8px}.bus-cabin{padding:14px 8px 12px}}
+body[data-ui-theme="dark"] #bookingSection .deck-panel{color:#e2e8f0;background:#111827;border-color:#334155}
+body[data-ui-theme="dark"] #bookingSection .bus-cabin{background:#172235;border-color:#4eaa73}
+body[data-ui-theme="dark"] #bookingSection .bus-cabin:before{border-color:#304259}
+body[data-ui-theme="dark"] #bookingSection .deck-panel-head,body[data-ui-theme="dark"] #bookingSection .deck-price-note{color:#cbd5e1}
+body[data-ui-theme="dark"] #bookingSection .berth.available{color:#bbf7d0;background:#173426}
+body[data-ui-theme="dark"] #bookingSection .berth.ladies{color:#fbcfe8;background:#3b2135}
+body[data-ui-theme="dark"] #bookingSection .berth.selected{color:#dbeafe;background:#1d4ed8}
+body[data-ui-theme="dark"] #bookingSection .berth.sold{color:#cbd5e1;background:#374151}
+body[data-ui-theme="dark"] #bookingSection .cabin-front{color:#cbd5e1}

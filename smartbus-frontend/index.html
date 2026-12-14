@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d92832">
+  <meta name="description" content="Plan your journey and book a demo bus ticket with SmartBus.">
+  <title>SmartBus — Find your next ride</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="SmartBus home"><span class="brand-mark" aria-hidden="true">S</span><span>smart<span>bus</span></span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="primaryNav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home" data-nav="home">Home</a>
+        <a class="nav-link" href="#search" data-nav="search">Search buses</a>
+        <a class="nav-link" href="#my-bookings" data-nav="my-bookings">My bookings</a>
+        <a class="nav-link" href="#help" data-nav="help">Help</a>
+        <button class="button button-small button-outline" id="loginRegisterButton" type="button">Login / Register</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR JOURNEY, MADE SIMPLE</p>
+          <h1>Good trips start<br>with <span>SmartBus.</span></h1>
+          <p class="hero-description">Find a comfortable ride, pick your seat, and get ready to go. Your next road trip is just a few clicks away.</p>
+          <div class="hero-points"><span>✓ Easy booking</span><span>✓ Your seat, your choice</span><span>✓ Ticket on your phone</span></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a SmartBus travelling through the hills" role="img">
+          <div class="art-sun"></div><div class="art-cloud cloud-one"></div><div class="art-cloud cloud-two"></div>
+          <svg class="travel-illustration" viewBox="0 0 620 390" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 286c90-62 155-73 241-40 94 36 162-8 245-48 43-20 89-20 134 5v187H0z" fill="#dcefe8"/>
+            <path d="M0 320c113-45 186-8 268 12 96 23 204-45 352-30v88H0z" fill="#b7d9cc"/>
+            <path d="M50 276c94-120 133-126 221-112 59 10 91-6 143-52 58-51 111-55 168-30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 20" opacity=".9"/>
+            <g transform="translate(128 132)">
+              <path d="M53 54h293c22 0 39 17 39 39v94H29V78c0-13 10-24 24-24z" fill="#fff"/>
+              <path d="M53 54h293c22 0 39 17 39 39v16H29V78c0-13 10-24 24-24z" fill="#d92832"/>
+              <path d="M52 122h302v56H52z" fill="#e8f4f0"/>
+              <path d="M70 131h48v35H70zm66 0h48v35h-48zm66 0h48v35h-48zm66 0h48v35h-48z" fill="#9dcfc0"/>
+              <path d="M31 179h350v20H31z" fill="#253d40"/>
+              <path d="M379 145h11v30h-11z" fill="#ffd167"/>
+              <circle cx="105" cy="197" r="29" fill="#243638"/><circle cx="105" cy="197" r="13" fill="#d9e4df"/>
+              <circle cx="310" cy="197" r="29" fill="#243638"/><circle cx="310" cy="197" r="13" fill="#d9e4df"/>
+              <text x="205" y="94" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="17">SMARTBUS</text>
+            </g>
+            <path d="M54 338h500" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="26 19" opacity=".8"/>
+          </svg>
+          <div class="art-tag"><span class="tag-icon">✦</span><span><b>Go places.</b><small>Make the ride yours.</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-section" id="search" aria-labelledby="searchHeading">
+      <div class="container">
+        <div class="search-card">
+          <div class="search-heading"><div><p class="eyebrow">PLAN YOUR TRIP</p><h2 id="searchHeading">Where would you like to go?</h2></div><span class="demo-pill">DEMO SERVICES</span></div>
+          <form id="searchForm" class="search-form">
+            <div class="field city-field"><label for="fromCity">From</label><div class="input-with-icon"><span aria-hidden="true">⌖</span><input id="fromCity" name="fromCity" list="cityOptions" autocomplete="off" placeholder="Leaving from" required></div></div>
+            <button class="swap-button" id="swapCities" type="button" aria-label="Swap source and destination" title="Swap cities">⇄</button>
+            <div class="field city-field"><label for="toCity">To</label><div class="input-with-icon"><span aria-hidden="true">⚑</span><input id="toCity" name="toCity" list="cityOptions" autocomplete="off" placeholder="Going to" required></div></div>
+            <datalist id="cityOptions"></datalist>
+            <div class="field date-field"><label for="journeyDate">Journey date</label><div class="input-with-icon"><span aria-hidden="true">▦</span><input id="journeyDate" name="journeyDate" type="date" required></div></div>
+            <button class="button button-primary search-button" type="submit"><span>Search buses</span><span aria-hidden="true">→</span></button>
+          </form>
+          <p class="form-message" id="searchMessage" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-section" aria-labelledby="resultsHeading">
+      <div class="container">
+        <div class="results-title-row"><div><p class="eyebrow">FIND YOUR RIDE</p><h2 id="resultsHeading">Available buses</h2><p class="results-subtitle" id="resultsSubtitle">Choose a route and date to see demo services.</p></div><span class="result-count" id="resultCount">0 buses</span></div>
+        <div class="results-layout">
+          <aside class="filter-card" aria-label="Filter bus results">
+            <div class="filter-title"><h3>Filters</h3><button type="button" class="text-button" id="clearFilters">Clear all</button></div>
+            <div class="filter-group"><label for="typeFilter">Bus type</label><select id="typeFilter"><option value="">All types</option><option>AC Sleeper</option><option>Non-AC Sleeper</option><option>Seater</option><option>Semi-Sleeper</option></select></div>
+            <div class="filter-group"><label for="priceFilter">Maximum fare</label><select id="priceFilter"><option value="">Any price</option><option value="500">Up to ₹500</option><option value="800">Up to ₹800</option><option value="1000">Up to ₹1,000</option><option value="1500">Up to ₹1,500</option></select></div>
+            <div class="filter-group"><label for="departureFilter">Departure time</label><select id="departureFilter"><option value="">Any time</option><option value="morning">Morning · 6 am–12 pm</option><option value="afternoon">Afternoon · 12 pm–6 pm</option><option value="evening">Evening · 6 pm–10 pm</option><option value="night">Night · 10 pm–6 am</option></select></div>
+            <div class="filter-note"><span aria-hidden="true">ⓘ</span> Demo availability and ratings are sample data, not live inventory.</div>
+          </aside>
+          <div class="results-main">
+            <div class="sort-row"><span id="visibleResultLabel">Sample services</span><div class="sort-control"><label for="sortBy">Sort by</label><select id="sortBy"><option value="recommended">Recommended</option><option value="price">Price: low to high</option><option value="departure">Departure time</option><option value="duration">Shortest duration</option></select></div></div>
+            <div class="bus-list" id="busList" aria-live="polite"></div>
+            <div class="empty-state" id="emptyResults" hidden><div class="empty-icon" aria-hidden="true">⌕</div><h3>No buses match those filters</h3><p>Try another bus type or clear your filters to see more demo services.</p><button class="button button-outline" id="emptyClearFilters" type="button">Clear filters</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow-panel checkout-panel" id="checkoutPanel" hidden aria-labelledby="passengerHeading">
+      <div class="container narrow-container">
+        <div class="step-heading"><span class="step-number">02</span><div><p class="eyebrow">A FEW MORE DETAILS</p><h2 id="passengerHeading">Who’s travelling?</h2></div></div>
+        <div class="checkout-grid">
+          <form class="panel-card passenger-form" id="passengerForm" novalidate>
+            <div class="form-section-title"><h3>Passenger information</h3><span>Fields marked * are required</span></div>
+            <div class="form-grid">
+              <div class="field span-two"><label for="passengerName">Full name *</label><input id="passengerName" name="passengerName" autocomplete="name" maxlength="100" required placeholder="Name as on your ID"></div>
+              <div class="field"><label for="passengerAge">Age *</label><input id="passengerAge" name="passengerAge" type="number" min="1" max="120" required placeholder="Age"></div>
+              <div class="field"><label for="passengerGender">Gender <span class="optional">(optional)</span></label><select id="passengerGender" name="passengerGender"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Non-binary</option></select></div>
+              <div class="field"><label for="passengerPhone">Contact number *</label><input id="passengerPhone" name="passengerPhone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="10-digit mobile number"></div>
+              <div class="field"><label for="passengerEmail">Email <span class="optional">(optional)</span></label><input id="passengerEmail" name="passengerEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+              <div class="field"><label for="boardingPoint">Boarding point *</label><select id="boardingPoint" name="boardingPoint" required></select></div>
+              <div class="field"><label for="droppingPoint">Dropping point *</label><select id="droppingPoint" name="droppingPoint" required></select></div>
+            </div>
+            <p class="form-message" id="passengerMessage" role="alert" aria-live="assertive"></p>
+            <div class="form-actions"><button class="button button-outline" id="backToSeats" type="button">← Back to seats</button><button class="button button-primary" type="submit">Review booking <span aria-hidden="true">→</span></button></div>
+          </form>
+          <aside class="panel-card mini-summary" id="checkoutSummary" aria-label="Trip summary"></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow-panel summary-panel" id="summaryPanel" hidden aria-labelledby="summaryHeading">
+      <div class="container narrow-container">
+        <div class="step-heading"><span class="step-number">03</span><div><p class="eyebrow">PLEASE CHECK THE DETAILS</p><h2 id="summaryHeading">Review your booking</h2></div></div>
+        <div class="panel-card review-card" id="bookingSummary"></div>
+        <p class="demo-payment-note"><span aria-hidden="true">ⓘ</span> This is a frontend demo. No payment will be collected.</p>
+        <div class="form-actions review-actions"><button class="button button-outline" id="editDetails" type="button">← Edit details</button><button class="button button-primary" id="confirmBooking" type="button">Confirm demo booking <span aria-hidden="true">→</span></button></div>
+      </div>
+    </section>
+
+    <section class="workflow-panel ticket-panel" id="ticketPanel" hidden aria-labelledby="ticketPageHeading">
+      <div class="container narrow-container">
+        <div class="success-banner"><span class="success-mark" aria-hidden="true">✓</span><div><p class="eyebrow">DEMO BOOKING COMPLETE</p><h2 id="ticketPageHeading">Your ticket is ready</h2><p>This confirms a demo booking only. No payment was made.</p></div></div>
+        <article class="ticket-card" id="ticketCard" aria-label="Digital demo ticket"></article>
+        <div class="ticket-actions"><button class="button button-outline" id="downloadTicket" type="button"><span aria-hidden="true">↓</span> Download ticket PDF</button><button class="button button-primary" id="ticketToBookings" type="button">Go to my bookings <span aria-hidden="true">→</span></button></div>
+      </div>
+    </section>
+
+    <section class="bookings-section" id="my-bookings" aria-labelledby="bookingsHeading">
+      <div class="container">
+        <div class="results-title-row"><div><p class="eyebrow">YOUR TRIPS</p><h2 id="bookingsHeading">My bookings</h2><p class="results-subtitle">Your demo tickets are saved only in this browser.</p></div><span class="result-count" id="bookingCount">0 bookings</span></div>
+        <div id="bookingList" class="booking-list"></div>
+        <div class="empty-state bookings-empty" id="emptyBookings"><div class="empty-icon" aria-hidden="true">▤</div><h3>No bookings yet</h3><p>Your confirmed demo tickets will show up here.</p><a class="button button-primary" href="#search">Find a bus</a></div>
+      </div>
+    </section>
+
+    <section class="help-section" id="help" aria-labelledby="helpHeading">
+      <div class="container help-grid">
+        <div><p class="eyebrow">HERE TO HELP</p><h2 id="helpHeading">A smoother trip<br>starts with a plan.</h2><p>Browse demo buses, choose your seats, and keep your ticket close. If you need assistance, our demo contact details are here.</p><a class="help-contact" href="mailto:support@smartbus.demo"><span aria-hidden="true">✉</span> support@smartbus.demo <small>Demo contact</small></a></div>
+        <div class="faq-list"><details><summary>Are these live bus schedules?</summary><p>No. Bus services, seat availability, and ratings are sample data for this frontend demonstration.</p></details><details><summary>Does the demo charge my card?</summary><p>No. There is no payment integration. Confirming a booking only creates a demo ticket in your browser.</p></details><details><summary>Where are my bookings saved?</summary><p>Demo bookings are saved in this browser’s localStorage. They are not sent to a server and will not appear on another device.</p></details></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid"><div><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">S</span><span>smart<span>bus</span></span></a><p>Thoughtful travel starts here.<br>Plan a ride that feels right.</p></div><div><h3>About SmartBus</h3><a href="#help">About us</a><a href="#help">Help & FAQs</a></div><div><h3>Contact</h3><a href="mailto:support@smartbus.demo">support@smartbus.demo</a><span class="placeholder-label">Demo contact placeholder</span></div><div><h3>Information</h3><a href="#help">Terms <span class="placeholder-label">(demo)</span></a><a href="#help">Privacy <span class="placeholder-label">(demo)</span></a></div></div>
+    <div class="container footer-bottom"><span>© <span id="copyrightYear"></span> SmartBus. Frontend demonstration.</span><span>Travel well. Arrive happy. <span aria-hidden="true">✦</span></span></div>
+  </footer>
+
+  <dialog class="seat-dialog" id="seatDialog" aria-labelledby="seatDialogHeading">
+    <div class="dialog-head"><div><p class="eyebrow">CHOOSE YOUR SPOT</p><h2 id="seatDialogHeading">Select seats</h2><p id="seatDialogSub" class="dialog-subtitle"></p></div><button class="icon-button" id="closeSeatDialog" type="button" aria-label="Close seat selection">×</button></div>
+    <div class="seat-legend"><span><i class="seat-swatch available-swatch"></i>Available</span><span><i class="seat-swatch selected-swatch"></i>Selected</span><span><i class="seat-swatch booked-swatch"></i>Booked</span></div>
+    <div class="driver-label"><span aria-hidden="true">◉</span> DRIVER</div>
+    <div id="seatGrid" class="seat-grid" aria-label="Bus seat layout"></div>
+    <p class="form-message" id="seatMessage" role="status" aria-live="polite"></p>
+    <div class="seat-dialog-footer"><div><small>Selected seats</small><b id="selectedSeatLabel">None</b></div><div><small>Estimated total</small><b id="seatTotal">₹0</b></div><button class="button button-primary" id="continueSeats" type="button">Continue <span aria-hidden="true">→</span></button></div>
+  </dialog>
+
+  <dialog class="login-dialog" id="loginDialog" aria-labelledby="loginHeading">
+    <div class="dialog-head"><div><p class="eyebrow">WELCOME TO SMARTBUS</p><h2 id="loginHeading">Your account</h2></div><button class="icon-button" id="closeLoginDialog" type="button" aria-label="Close account dialog">×</button></div>
+    <div class="account-tabs" role="tablist" aria-label="Account action"><button type="button" id="loginTab" class="account-tab active" role="tab" aria-selected="true">Login</button><button type="button" id="registerTab" class="account-tab" role="tab" aria-selected="false">Register</button></div>
+    <form id="accountForm" class="account-form">
+      <div class="field" id="accountNameField" hidden><label for="accountName">Full name</label><input id="accountName" autocomplete="name" placeholder="Your name"></div>
+      <div class="field"><label for="accountEmail">Email</label><input id="accountEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      <div class="field"><label for="accountPassword">Password</label><input id="accountPassword" type="password" autocomplete="current-password" required minlength="4" placeholder="At least 4 characters"></div>
+      <p class="demo-payment-note">Demo account UI only. No account data is sent or saved.</p>
+      <p class="form-message" id="accountMessage" role="status" aria-live="polite"></p>
+      <button class="button button-primary button-full" id="accountSubmit" type="submit">Continue</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

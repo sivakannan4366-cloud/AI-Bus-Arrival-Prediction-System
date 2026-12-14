@@ -1,0 +1,116 @@
+/* Dashboard-only seasonal styling. The rest of the app keeps its existing layout. */
+:root {
+    --festival-primary: #2563eb;
+    --festival-secondary: #4f46e5;
+    --festival-accent: #93c5fd;
+    --festival-soft: #eff6ff;
+    --festival-hero: linear-gradient(135deg, #0f172a 0%, #172554 52%, #1e3a8a 100%);
+    --festival-shadow: rgba(15, 23, 42, .18);
+}
+
+.festival-banner {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 285px);
+    align-items: center;
+    gap: 22px;
+    overflow: hidden;
+    margin: 0 0 20px;
+    padding: clamp(20px, 3vw, 30px);
+    border: 1px solid color-mix(in srgb, var(--festival-primary) 24%, white);
+    border-radius: 22px;
+    color: #fff;
+    background: var(--festival-banner, linear-gradient(120deg, #17324d, #285c78 55%, #40867b));
+    box-shadow: 0 18px 40px var(--festival-shadow);
+}
+
+.festival-banner::before,
+.festival-banner::after {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.festival-banner::before {
+    content: "";
+    inset: 0;
+    background: radial-gradient(circle at 78% 10%, rgba(255,255,255,.2), transparent 32%),
+                linear-gradient(115deg, transparent 55%, rgba(255,255,255,.08));
+    animation: festivalGlow 8s ease-in-out infinite alternate;
+}
+
+.festival-banner::after {
+    content: attr(data-festival-icon);
+    right: 245px;
+    bottom: -42px;
+    color: rgba(255,255,255,.13);
+    font-size: clamp(100px, 14vw, 165px);
+    line-height: 1;
+    transform: rotate(-12deg);
+    animation: festivalFloat 5s ease-in-out infinite;
+}
+
+.festival-banner-copy,
+.festival-preview-control { position: relative; z-index: 1; }
+.festival-eyebrow { margin-bottom: 9px; color: var(--festival-accent); font-size: 10px; font-weight: 900; letter-spacing: 1.8px; }
+.festival-banner h2 { margin: 0 0 7px; color: #fff; font-size: clamp(22px, 3vw, 31px); line-height: 1.15; }
+.festival-banner p { max-width: 720px; margin: 0; color: rgba(255,255,255,.9); font-size: 13px; line-height: 1.65; }
+.festival-banner-meta { margin-top: 11px; color: rgba(255,255,255,.78); font-size: 10px; font-weight: 800; letter-spacing: .2px; }
+.festival-preview-control { display: grid; gap: 8px; padding: 14px; border: 1px solid rgba(255,255,255,.24); border-radius: 16px; background: rgba(15,23,42,.2); backdrop-filter: blur(8px); }
+.festival-preview-control label { color: #fff; font-size: 10px; font-weight: 900; }
+.festival-preview-control select { width: 100%; min-height: 42px; padding: 9px 34px 9px 11px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; outline: none; color: #172033; background: #fff; font: 700 11px Arial,sans-serif; cursor: pointer; }
+.festival-preview-control select:focus-visible { box-shadow: 0 0 0 3px rgba(255,255,255,.35); }
+.festival-preview-hint { color: rgba(255,255,255,.78); font-size: 9px; line-height: 1.4; }
+
+body[data-festival-theme] #dashboardSection .premium-hero { background: var(--festival-hero); transition: background .35s ease; }
+body[data-festival-theme] #dashboardSection .hero-kicker { color: var(--festival-accent); }
+body[data-festival-theme] #dashboardSection .hero-live { border-color: color-mix(in srgb, var(--festival-accent) 42%, transparent); }
+body[data-festival-theme] #dashboardSection .panel-tag { color: var(--festival-primary); background: var(--festival-soft); }
+body[data-festival-theme] #dashboardSection .kpi-card { border-color: color-mix(in srgb, var(--festival-primary) 18%, #e2e8f0); }
+body[data-festival-theme] #dashboardSection .kpi-icon { background: var(--festival-soft); }
+body[data-festival-theme] #dashboardSection .predict-btn,
+body[data-festival-theme] #dashboardSection .quick-btn { background: linear-gradient(135deg, var(--festival-primary), var(--festival-secondary)); }
+
+.bus-image-card.festival-bus-card { position: relative; isolation: isolate; border: 1px solid color-mix(in srgb, var(--festival-primary) 24%, white); }
+.bus-image-card.festival-bus-card::before { content: "FESTIVAL SPECIAL"; position: absolute; z-index: 2; top: 10px; left: 10px; padding: 6px 8px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; color: #fff; background: color-mix(in srgb, var(--festival-primary) 88%, transparent); font-size: 8px; font-weight: 900; letter-spacing: .6px; pointer-events: none; }
+.bus-image-card.festival-bus-card::after { content: attr(data-festival-icon); position: absolute; z-index: 2; top: 9px; right: 11px; display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid rgba(255,255,255,.72); border-radius: 50%; background: rgba(255,255,255,.88); font-size: 18px; box-shadow: 0 4px 12px rgba(15,23,42,.15); pointer-events: none; }
+.bus-image-card.festival-bus-card img { height: 170px; object-fit: cover; }
+.bus-image-card.festival-bus-card .bus-image-info h3 { color: var(--festival-primary); }
+
+@keyframes festivalGlow { from { opacity: .68; } to { opacity: 1; } }
+@keyframes festivalFloat { 0%,100% { transform: translateY(0) rotate(-12deg); } 50% { transform: translateY(-8px) rotate(-7deg); } }
+
+body[data-festival-theme="pongal"] { --festival-primary:#9a3412; --festival-secondary:#166534; --festival-accent:#fde68a; --festival-soft:#fff7ed; --festival-banner:linear-gradient(120deg,#7c2d12,#c2410c 54%,#166534); --festival-hero:linear-gradient(135deg,#431407,#9a3412 52%,#166534); --festival-shadow:rgba(154,52,18,.2); }
+body[data-festival-theme="diwali"] { --festival-primary:#b45309; --festival-secondary:#7e22ce; --festival-accent:#fde68a; --festival-soft:#fffbeb; --festival-banner:linear-gradient(120deg,#312e81,#6b21a8 52%,#b45309); --festival-hero:linear-gradient(135deg,#1e1b4b,#581c87 55%,#92400e); --festival-shadow:rgba(88,28,135,.22); }
+body[data-festival-theme="christmas"] { --festival-primary:#166534; --festival-secondary:#b91c1c; --festival-accent:#fde68a; --festival-soft:#f0fdf4; --festival-banner:linear-gradient(120deg,#14532d,#166534 55%,#991b1b); --festival-hero:linear-gradient(135deg,#052e16,#166534 55%,#7f1d1d); --festival-shadow:rgba(22,101,52,.22); }
+body[data-festival-theme="new-year"] { --festival-primary:#4338ca; --festival-secondary:#db2777; --festival-accent:#fef08a; --festival-soft:#eef2ff; --festival-banner:linear-gradient(120deg,#111827,#3730a3 50%,#be185d); --festival-hero:linear-gradient(135deg,#111827,#312e81 54%,#9d174d); --festival-shadow:rgba(67,56,202,.22); }
+body[data-festival-theme="tamil-new-year"] { --festival-primary:#0f766e; --festival-secondary:#b45309; --festival-accent:#fde68a; --festival-soft:#f0fdfa; --festival-banner:linear-gradient(120deg,#134e4a,#0f766e 55%,#a16207); --festival-hero:linear-gradient(135deg,#042f2e,#0f766e 55%,#854d0e); --festival-shadow:rgba(15,118,110,.2); }
+body[data-festival-theme="independence"] { --festival-primary:#ea580c; --festival-secondary:#15803d; --festival-accent:#bfdbfe; --festival-soft:#fff7ed; --festival-banner:linear-gradient(110deg,#c2410c 0%,#f8fafc 50%,#15803d 100%); --festival-hero:linear-gradient(110deg,#9a3412 0%,#334155 52%,#166534 100%); --festival-shadow:rgba(21,128,61,.2); }
+body[data-festival-theme="republic"] { --festival-primary:#ea580c; --festival-secondary:#15803d; --festival-accent:#bfdbfe; --festival-soft:#fff7ed; --festival-banner:linear-gradient(110deg,#c2410c,#334155 52%,#15803d); --festival-hero:linear-gradient(110deg,#9a3412,#1e293b 52%,#166534); --festival-shadow:rgba(21,128,61,.2); }
+body[data-festival-theme="holi"] { --festival-primary:#be185d; --festival-secondary:#0891b2; --festival-accent:#fef08a; --festival-soft:#fdf2f8; --festival-banner:linear-gradient(115deg,#be185d,#7c3aed 48%,#0891b2); --festival-hero:linear-gradient(120deg,#831843,#6d28d9 52%,#0e7490); --festival-shadow:rgba(190,24,93,.22); }
+body[data-festival-theme="eid"] { --festival-primary:#047857; --festival-secondary:#0f766e; --festival-accent:#fde68a; --festival-soft:#ecfdf5; --festival-banner:linear-gradient(120deg,#064e3b,#047857 55%,#0f766e); --festival-hero:linear-gradient(135deg,#022c22,#065f46 55%,#134e4a); --festival-shadow:rgba(4,120,87,.22); }
+body[data-festival-theme="onam"] { --festival-primary:#a16207; --festival-secondary:#15803d; --festival-accent:#fef3c7; --festival-soft:#fffbeb; --festival-banner:linear-gradient(120deg,#78350f,#a16207 48%,#166534); --festival-hero:linear-gradient(135deg,#422006,#854d0e 52%,#14532d); --festival-shadow:rgba(161,98,7,.2); }
+body[data-festival-theme="ganesh"] { --festival-primary:#c2410c; --festival-secondary:#7c2d12; --festival-accent:#fde68a; --festival-soft:#fff7ed; --festival-banner:linear-gradient(120deg,#9a3412,#ea580c 55%,#7c2d12); --festival-hero:linear-gradient(135deg,#431407,#c2410c 55%,#7c2d12); --festival-shadow:rgba(194,65,12,.22); }
+body[data-festival-theme="janmashtami"] { --festival-primary:#1d4ed8; --festival-secondary:#7e22ce; --festival-accent:#fde68a; --festival-soft:#eff6ff; --festival-banner:linear-gradient(120deg,#172554,#1d4ed8 55%,#7e22ce); --festival-hero:linear-gradient(135deg,#0c1a45,#1e40af 55%,#6b21a8); --festival-shadow:rgba(29,78,216,.22); }
+body[data-festival-theme="navratri"] { --festival-primary:#be185d; --festival-secondary:#b45309; --festival-accent:#fde68a; --festival-soft:#fdf2f8; --festival-banner:linear-gradient(120deg,#831843,#be185d 52%,#b45309); --festival-hero:linear-gradient(135deg,#500724,#9d174d 54%,#92400e); --festival-shadow:rgba(190,24,93,.22); }
+body[data-festival-theme="ram-navami"] { --festival-primary:#c2410c; --festival-secondary:#b45309; --festival-accent:#fde68a; --festival-soft:#fff7ed; --festival-banner:linear-gradient(120deg,#7c2d12,#c2410c 55%,#b45309); --festival-hero:linear-gradient(135deg,#431407,#9a3412 55%,#92400e); --festival-shadow:rgba(194,65,12,.2); }
+body[data-festival-theme="guru-nanak"] { --festival-primary:#a16207; --festival-secondary:#b45309; --festival-accent:#fef3c7; --festival-soft:#fffbeb; --festival-banner:linear-gradient(120deg,#713f12,#a16207 55%,#92400e); --festival-hero:linear-gradient(135deg,#422006,#854d0e 55%,#78350f); --festival-shadow:rgba(161,98,7,.2); }
+
+@media (max-width: 760px) {
+    .festival-banner { grid-template-columns: 1fr; gap: 16px; border-radius: 18px; }
+    .festival-preview-control { max-width: none; }
+    .festival-banner::after { right: 12px; bottom: 110px; font-size: 96px; }
+}
+
+@media (max-width: 420px) {
+    .festival-banner { padding: 18px 15px; }
+    .festival-banner h2 { font-size: 22px; }
+    .festival-banner p { font-size: 12px; }
+    .festival-preview-control { padding: 12px; }
+    .bus-image-card.festival-bus-card img { height: 145px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .festival-banner *, .bus-image-card.festival-bus-card { animation: none !important; transition: none !important; }
+}

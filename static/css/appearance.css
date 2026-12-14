@@ -1,0 +1,70 @@
+.register-panel { display: grid; gap: 8px; margin-top: 12px; padding: 13px; border: 1px solid rgba(148,163,184,.25); border-radius: 14px; background: rgba(15,23,42,.24); }
+.register-panel[hidden] { display: none; }
+.register-panel h3 { color: #fff; font-size: 13px; margin-bottom: 2px; }
+.register-panel input { width: 100%; min-height: 39px; padding: 10px 11px; border: 1px solid #cbd5e1; border-radius: 9px; outline: none; color: #0f172a; background: #fff; font: 12px Arial,sans-serif; }
+.register-panel input:focus-visible { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,.15); }
+.theme-toggle { white-space: nowrap; }
+
+body[data-ui-theme="dark"] { color: #e2e8f0; background: #0b1220; }
+body[data-ui-theme="dark"] #dashboard { color: #e2e8f0; background: #0b1220; }
+body[data-ui-theme="dark"] .top-nav { color: #e2e8f0; background: #111827; border-bottom: 1px solid #243247; }
+body[data-ui-theme="dark"] .nav-link { color: #cbd5e1; }
+body[data-ui-theme="dark"] .nav-link:hover, body[data-ui-theme="dark"] .nav-link.active { color: #fff; background: #1e293b; }
+body[data-ui-theme="dark"] .main, body[data-ui-theme="dark"] .topbar h1,
+body[data-ui-theme="dark"] #dashboardSection h2, body[data-ui-theme="dark"] #dashboardSection h3,
+body[data-ui-theme="dark"] #mapSection h2, body[data-ui-theme="dark"] #bookingSection h2,
+body[data-ui-theme="dark"] #bookingSection h3, body[data-ui-theme="dark"] #predictionSection h2,
+body[data-ui-theme="dark"] #chatbotSection h2, body[data-ui-theme="dark"] #reportsSection h2,
+body[data-ui-theme="dark"] #adminSection h2, body[data-ui-theme="dark"] #adminSection h3 { color: #e2e8f0; }
+body[data-ui-theme="dark"] .topbar p, body[data-ui-theme="dark"] #dashboardSection p,
+body[data-ui-theme="dark"] #mapSection p, body[data-ui-theme="dark"] #bookingSection p,
+body[data-ui-theme="dark"] #predictionSection p, body[data-ui-theme="dark"] #reportsSection p { color: #aab8ca; }
+body[data-ui-theme="dark"] #dashboardSection .premium-panel,
+body[data-ui-theme="dark"] #dashboardSection .panel,
+body[data-ui-theme="dark"] #dashboardSection .kpi-card,
+body[data-ui-theme="dark"] #dashboardSection .bus-images-section,
+body[data-ui-theme="dark"] #dashboardSection .bus-image-card,
+body[data-ui-theme="dark"] #mapSection .bus-panel,
+body[data-ui-theme="dark"] #mapSection .map-detail-card,
+body[data-ui-theme="dark"] #mapSection .map-bus-item,
+body[data-ui-theme="dark"] #bookingSection .booking-card,
+body[data-ui-theme="dark"] #bookingSection .seat-panel,
+body[data-ui-theme="dark"] #bookingSection .passenger-panel,
+body[data-ui-theme="dark"] #bookingSection .booking-bus-card,
+body[data-ui-theme="dark"] #predictionSection .prediction-form-card,
+body[data-ui-theme="dark"] #predictionSection .prediction-result-card,
+body[data-ui-theme="dark"] #reportsSection .premium-panel,
+body[data-ui-theme="dark"] #reportsSection .analytics-card,
+body[data-ui-theme="dark"] #adminSection .admin-panel,
+body[data-ui-theme="dark"] #adminSection .admin-kpi { color: #e2e8f0; background: #111827 !important; border-color: #27364b !important; box-shadow: 0 12px 30px rgba(0,0,0,.22); }
+body[data-ui-theme="dark"] #dashboardSection .live-row,
+body[data-ui-theme="dark"] #dashboardSection .activity-row,
+body[data-ui-theme="dark"] #dashboardSection .health-row,
+body[data-ui-theme="dark"] #bookingSection .booking-empty,
+body[data-ui-theme="dark"] #bookingSection .seat,
+body[data-ui-theme="dark"] #bookingSection .my-booking-row,
+body[data-ui-theme="dark"] #adminSection .admin-booking-row,
+body[data-ui-theme="dark"] #adminSection .admin-status-row { color: #e2e8f0; background: #182235 !important; border-color: #2d3b50 !important; }
+body[data-ui-theme="dark"] input:not([type="checkbox"]), body[data-ui-theme="dark"] select,
+body[data-ui-theme="dark"] textarea { color: #e2e8f0; background: #111827; border-color: #37465c; }
+body[data-ui-theme="dark"] input::placeholder, body[data-ui-theme="dark"] textarea::placeholder { color: #8292a8; }
+body[data-ui-theme="dark"] #bookingSection .booking-field label,
+body[data-ui-theme="dark"] #bookingSection .passenger-form label,
+body[data-ui-theme="dark"] .report-table td,
+body[data-ui-theme="dark"] .report-table th { color: #dbe5f2; border-color: #2d3b50; }
+body[data-ui-theme="dark"] .report-table th { background: #1e293b; }
+body[data-ui-theme="dark"] #bookingSection .booking-highlight { color: #dbeafe; background: #1e293b; }
+body[data-ui-theme="dark"] #bookingSection .seat.available { color: #cbd5e1; background: #1e293b; }
+body[data-ui-theme="dark"] #bookingSection .digital-ticket { color: #1f2937; background: #fff; }
+body[data-ui-theme="dark"] #bookingSection .digital-ticket p,
+body[data-ui-theme="dark"] #bookingSection .digital-ticket b { color: inherit; }
+body[data-ui-theme="dark"] #chatbotSection .chatbot { background: #111827; border-color: #27364b; }
+body[data-ui-theme="dark"] #chatbotSection .chat-messages { background: #0b1220; }
+body[data-ui-theme="dark"] #chatbotSection .bot-message { color: #e2e8f0; background: #1e293b; }
+body[data-ui-theme="dark"] #chatbotSection .chat-input-area { background: #111827; border-color: #27364b; }
+body[data-ui-theme="dark"] #mapSection .map-card { border-color: #27364b; }
+
+@media (max-width: 700px) {
+    .register-panel { padding: 11px; }
+    .theme-toggle { align-self: stretch; }
+}

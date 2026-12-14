@@ -6,4 +6,5 @@ scipy==1.5.4
 scikit-learn==0.24.2
 twilio==9.8.5
 python-dotenv==0.21.1
+mysql-connector-python==8.0.33
 urllib3==1.26.20
